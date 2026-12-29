@@ -13,7 +13,8 @@ const items = manifest.icons.map((meta) => {
     .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join('');
   const SAAS_CATS = new Set(['analytics', 'organization', 'commerce', 'operations', 'documents']);
-  const pack = meta.category === 'mystic' ? 'mystic' : SAAS_CATS.has(meta.category) ? 'saas' : 'core';
+  const TECH_CATS = new Set(['media', 'communication', 'devtools', 'ai']);
+  const pack = meta.category === 'mystic' ? 'mystic' : SAAS_CATS.has(meta.category) ? 'saas' : TECH_CATS.has(meta.category) ? 'tech' : 'core';
   return { ...meta, pack, pascal, inner };
 });
 
@@ -537,6 +538,7 @@ const html = `<!DOCTYPE html>
       opacity: 0.75;
     }
     .tile-pack-dot.saas { background: var(--secondary); }
+    .tile-pack-dot.tech { background: #34d399; }
     .tile-copy {
       position: absolute;
       top: 6px;
@@ -964,11 +966,13 @@ function copyText(text, label) {
 function renderPackTabs() {
   const coreCount = ICONS.filter(i => i.pack === 'core').length;
   const saasCount = ICONS.filter(i => i.pack === 'saas').length;
+  const techCount = ICONS.filter(i => i.pack === 'tech').length;
   const mysticCount = ICONS.filter(i => i.pack === 'mystic').length;
   const defs = [
     { id: 'all', label: 'All', count: ICONS.length },
     { id: 'core', label: 'Core UI', count: coreCount },
     { id: 'saas', label: 'SaaS', count: saasCount },
+    { id: 'tech', label: 'Tech & AI', count: techCount },
     { id: 'mystic', label: 'Mystic', count: mysticCount }
   ];
   const host = $('packTabs');
@@ -1073,7 +1077,9 @@ function renderGrid() {
       ? '<span class="tile-pack-dot" title="Mystic pack"></span>'
       : icon.pack === 'saas'
         ? '<span class="tile-pack-dot saas" title="SaaS pack"></span>'
-        : '';
+        : icon.pack === 'tech'
+          ? '<span class="tile-pack-dot tech" title="Tech & AI pack"></span>'
+          : '';
     b.innerHTML =
       dot +
       '<span class="tile-copy" role="button" tabindex="0" title="Copy SVG" aria-label="Copy ' + icon.name + ' SVG">' + COPY_MINI_SVG + '</span>' +

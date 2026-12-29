@@ -5,6 +5,7 @@ const ROOT = path.resolve(process.cwd());
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
 const DIST = path.join(ROOT, 'dist');
 const SAAS_CATS = new Set(['analytics', 'organization', 'commerce', 'operations', 'documents']);
+const TECH_CATS = new Set(['media', 'communication', 'devtools', 'ai']);
 
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'svg', '24', 'outlined'), { recursive: true });
@@ -53,7 +54,7 @@ const iconEntries = manifest.icons.map((meta) => {
   const inner = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').trim();
   const nodes = parseSvgNodes(inner);
   const pascal = toPascal(meta.name);
-  const pack = meta.category === 'mystic' ? 'mystic' : SAAS_CATS.has(meta.category) ? 'saas' : 'core';
+  const pack = meta.category === 'mystic' ? 'mystic' : SAAS_CATS.has(meta.category) ? 'saas' : TECH_CATS.has(meta.category) ? 'tech' : 'core';
 
   // Copy raw SVG to dist/svg/24/outlined/<name>.svg
   fs.writeFileSync(path.join(DIST, 'svg', '24', 'outlined', `${meta.name}.svg`), svg + '\n', 'utf8');

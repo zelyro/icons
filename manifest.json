@@ -1,6 +1,6 @@
 {
   "name": "@zelyro/icons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
   "count": 76,
   "icons": [
@@ -1051,6 +1051,334 @@
         "config",
         "tune",
         "tuy-chinh"
+      ]
+    },
+    {
+      "name": "play",
+      "size": 24,
+      "theme": "outlined",
+      "category": "media",
+      "tags": [
+        "play",
+        "start",
+        "video",
+        "audio",
+        "phat"
+      ]
+    },
+    {
+      "name": "pause",
+      "size": 24,
+      "theme": "outlined",
+      "category": "media",
+      "tags": [
+        "pause",
+        "stop",
+        "media",
+        "tam-dung"
+      ]
+    },
+    {
+      "name": "volume-2",
+      "size": 24,
+      "theme": "outlined",
+      "category": "media",
+      "tags": [
+        "volume",
+        "sound",
+        "audio",
+        "speaker",
+        "am-thanh",
+        "loa"
+      ]
+    },
+    {
+      "name": "image",
+      "size": 24,
+      "theme": "outlined",
+      "category": "media",
+      "tags": [
+        "image",
+        "photo",
+        "picture",
+        "gallery",
+        "anh",
+        "hinh"
+      ]
+    },
+    {
+      "name": "video",
+      "size": 24,
+      "theme": "outlined",
+      "category": "media",
+      "tags": [
+        "video",
+        "camera",
+        "record",
+        "movie",
+        "quay-phim"
+      ]
+    },
+    {
+      "name": "music",
+      "size": 24,
+      "theme": "outlined",
+      "category": "media",
+      "tags": [
+        "music",
+        "audio",
+        "song",
+        "melody",
+        "nhac",
+        "am-nhac"
+      ]
+    },
+    {
+      "name": "mail",
+      "size": 24,
+      "theme": "outlined",
+      "category": "communication",
+      "tags": [
+        "mail",
+        "email",
+        "inbox",
+        "message",
+        "thu",
+        "lien-he"
+      ]
+    },
+    {
+      "name": "message-square",
+      "size": 24,
+      "theme": "outlined",
+      "category": "communication",
+      "tags": [
+        "message",
+        "chat",
+        "comment",
+        "feedback",
+        "tin-nhan",
+        "binh-luan"
+      ]
+    },
+    {
+      "name": "phone",
+      "size": 24,
+      "theme": "outlined",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "call",
+        "contact",
+        "support",
+        "dien-thoai",
+        "goi"
+      ]
+    },
+    {
+      "name": "send",
+      "size": 24,
+      "theme": "outlined",
+      "category": "communication",
+      "tags": [
+        "send",
+        "submit",
+        "message",
+        "paper-plane",
+        "gui"
+      ]
+    },
+    {
+      "name": "share-2",
+      "size": 24,
+      "theme": "outlined",
+      "category": "communication",
+      "tags": [
+        "share",
+        "social",
+        "network",
+        "export",
+        "chia-se"
+      ]
+    },
+    {
+      "name": "globe",
+      "size": 24,
+      "theme": "outlined",
+      "category": "communication",
+      "tags": [
+        "globe",
+        "web",
+        "world",
+        "language",
+        "internet",
+        "the-gioi"
+      ]
+    },
+    {
+      "name": "code",
+      "size": 24,
+      "theme": "outlined",
+      "category": "devtools",
+      "tags": [
+        "code",
+        "dev",
+        "programming",
+        "syntax",
+        "ma-nguon"
+      ]
+    },
+    {
+      "name": "terminal",
+      "size": 24,
+      "theme": "outlined",
+      "category": "devtools",
+      "tags": [
+        "terminal",
+        "console",
+        "cli",
+        "shell",
+        "command",
+        "dong-lenh"
+      ]
+    },
+    {
+      "name": "git-branch",
+      "size": 24,
+      "theme": "outlined",
+      "category": "devtools",
+      "tags": [
+        "git",
+        "branch",
+        "version",
+        "repo",
+        "nhanh"
+      ]
+    },
+    {
+      "name": "bug",
+      "size": 24,
+      "theme": "outlined",
+      "category": "devtools",
+      "tags": [
+        "bug",
+        "debug",
+        "issue",
+        "error",
+        "fix",
+        "loi"
+      ]
+    },
+    {
+      "name": "cpu",
+      "size": 24,
+      "theme": "outlined",
+      "category": "devtools",
+      "tags": [
+        "cpu",
+        "chip",
+        "processor",
+        "hardware",
+        "server",
+        "vi-xu-ly"
+      ]
+    },
+    {
+      "name": "zap",
+      "size": 24,
+      "theme": "outlined",
+      "category": "devtools",
+      "tags": [
+        "zap",
+        "lightning",
+        "fast",
+        "power",
+        "energy",
+        "nhanh"
+      ]
+    },
+    {
+      "name": "bot",
+      "size": 24,
+      "theme": "outlined",
+      "category": "ai",
+      "tags": [
+        "bot",
+        "ai",
+        "agent",
+        "assistant",
+        "robot",
+        "tro-ly"
+      ]
+    },
+    {
+      "name": "brain",
+      "size": 24,
+      "theme": "outlined",
+      "category": "ai",
+      "tags": [
+        "brain",
+        "ai",
+        "intelligence",
+        "ml",
+        "model",
+        "tri-tue"
+      ]
+    },
+    {
+      "name": "wand-2",
+      "size": 24,
+      "theme": "outlined",
+      "category": "ai",
+      "tags": [
+        "wand",
+        "magic",
+        "ai",
+        "generate",
+        "prompt",
+        "tao-tu-dong"
+      ]
+    },
+    {
+      "name": "message-circle-code",
+      "size": 24,
+      "theme": "outlined",
+      "category": "ai",
+      "tags": [
+        "ai",
+        "chat",
+        "prompt",
+        "copilot",
+        "code",
+        "hoi-dap"
+      ]
+    },
+    {
+      "name": "scan",
+      "size": 24,
+      "theme": "outlined",
+      "category": "ai",
+      "tags": [
+        "scan",
+        "vision",
+        "ocr",
+        "qr",
+        "detect",
+        "quet"
+      ]
+    },
+    {
+      "name": "network",
+      "size": 24,
+      "theme": "outlined",
+      "category": "ai",
+      "tags": [
+        "network",
+        "graph",
+        "nodes",
+        "workflow",
+        "api",
+        "mang-luoi"
       ]
     }
   ]
