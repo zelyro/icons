@@ -1,29 +1,45 @@
+<div align="center">
+
 # @zelyro/icons
 
-Minimal, consistent, and accessible SVG icons built for **[Zelyro](https://github.com/zelyro)** — inspired by **Lucide Icons**, **Ant Design Icons**, and **Heroicons**.
+**Minimal, consistent, and accessible `24×24` outlined SVG icons.**  
+Blending the precision of **Lucide**, the developer ergonomics of **Ant Design Icons**, and the restraint of **Heroicons**.
 
-> Developed using **Spec-driven development (SDD)**. See [`SPEC.md`](./SPEC.md) for active specifications.
+[![Version](https://img.shields.io/badge/version-v0.2.0-6063ee?style=flat-square)](./package.json)
+[![Icons](https://img.shields.io/badge/icons-76_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
+[![License](https://img.shields.io/badge/license-MIT-a078ff?style=flat-square)](./LICENSE)
+[![Methodology](https://img.shields.io/badge/methodology-SDD-10b981?style=flat-square)](./SPEC.md)
 
-## Links
+[Live Gallery](https://zelyro-icons.pages.dev) · [Figma Master File](https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx) · [Specifications](./SPEC.md) · [Agent Guide](./AGENTS.md)
 
-- **Live Gallery:** https://zelyro-icons.pages.dev
-- **Figma Master File:** https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx
-- **Specifications:** [`SPEC.md`](./SPEC.md)
+</div>
 
-## Status
+---
 
-**`v0.2.0`** — **76** `24×24` outlined icons across 3 packs:
-- **Core UI (36):** `navigation`, `actions`, `interface`, `status`, `theme`
-- **SaaS (32):** `analytics`, `organization`, `commerce`, `operations`, `documents`
-- **Mystic (8):** `yin-yang`, `moon-star`, `sparkles`, `flame`, `lotus`, `sword`, `compass`, `scroll`
+## Features
 
-## Install
+- **Spec-driven design:** Every icon follows [`Spec 001`](./specs/001-icon-design-system.md) (`24×24` grid, `1.75px` rounded stroke, `currentColor`, zero hardcoded colors).
+- **Zero runtime dependencies:** Tree-shakeable ESM + CJS outputs with generated TypeScript declarations (`.d.ts`).
+- **Dual import style:** Root imports (Lucide style) and sub-path imports (Heroicons style).
+- **Bilingual gallery search:** Search across English and accent-free Vietnamese keywords on [zelyro-icons.pages.dev](https://zelyro-icons.pages.dev).
+- **Accessible by default:** Decorative icons set `aria-hidden="true"`, and automatically switch to `role="img"` when `aria-label` is provided.
+- **Editable source:** Master components synced with [Figma](https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx).
+
+---
+
+## Installation
 
 ```bash
 npm install @zelyro/icons
 ```
 
-## Usage (React)
+> **Note:** First npm release is staged while the icon catalog and docs are being finalized.
+
+---
+
+## Usage
+
+### React Components (Root Import)
 
 ```tsx
 import { ArrowRight, Loader, LayoutDashboard, YinYang } from '@zelyro/icons';
@@ -35,22 +51,76 @@ export function Example() {
     <>
       <ArrowRight size={20} strokeWidth={1.75} absoluteStrokeWidth />
       <Loader spin size={18} />
-      <LayoutDashboard rotate={0} />
+      <LayoutDashboard color="#6063ee" />
       <YinYang aria-label="Yin Yang balance" />
     </>
   );
 }
 ```
 
-Heroicons-style sub-path import:
+### Sub-path Import (Heroicons Style)
 
 ```tsx
-import { YinYang } from '@zelyro/icons/24/outlined';
+import { ArrowRight, YinYang } from '@zelyro/icons/24/outlined';
 ```
 
-Raw SVG files are also included under `@zelyro/icons/svg/24/outlined/<name>.svg`.
+### Raw SVG & Metadata
 
-## Scripts
+```text
+@zelyro/icons/svg/24/outlined/<name>.svg
+@zelyro/icons/manifest.json
+```
+
+---
+
+## Component Props (`ZelyroIconProps`)
+
+Extends standard `React.SVGProps<SVGSVGElement>`:
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `size` | `number \| string` | `24` | Icon width and height |
+| `color` | `string` | `'currentColor'` | Stroke color |
+| `strokeWidth` | `number \| string` | `1.75` | Stroke thickness in pixels |
+| `absoluteStrokeWidth` | `boolean` | `false` | Keeps stroke visually constant when scaling `size` |
+| `spin` | `boolean` | `false` | Applies continuous rotation (requires `@zelyro/icons/styles.css`) |
+| `rotate` | `number` | `undefined` | Static rotation angle in degrees |
+| `aria-label` | `string` | `undefined` | Switches icon from `aria-hidden="true"` to `role="img"` |
+
+---
+
+## Icon Catalog (`v0.2.0` — 76 Icons)
+
+| Pack | Category | Count | Icons |
+| :--- | :--- | :---: | :--- |
+| **Core UI** (`36`) | `navigation` | 8 | `arrow-up`, `arrow-down`, `arrow-left`, `arrow-right`, `chevron-up`, `chevron-down`, `chevron-left`, `chevron-right` |
+| | `actions` | 10 | `plus`, `minus`, `x`, `check`, `search`, `copy`, `trash`, `edit`, `download`, `upload` |
+| | `interface` | 10 | `menu`, `settings`, `home`, `user`, `bell`, `eye`, `eye-off`, `lock`, `external-link`, `layers` |
+| | `status` | 5 | `info`, `alert-circle`, `alert-triangle`, `check-circle`, `loader` |
+| | `theme` | 3 | `sun`, `moon`, `monitor` |
+| **SaaS** (`32`) | `analytics` | 6 | `layout-dashboard`, `bar-chart`, `pie-chart`, `trending-up`, `activity`, `gauge` |
+| | `organization` | 7 | `users`, `user-plus`, `user-check`, `shield`, `shield-check`, `key`, `building` |
+| | `commerce` | 7 | `briefcase`, `wallet`, `credit-card`, `receipt`, `shopping-cart`, `tag`, `percent` |
+| | `operations` | 6 | `package`, `warehouse`, `truck`, `calendar`, `clock`, `clipboard-list` |
+| | `documents` | 6 | `file-text`, `file-spreadsheet`, `folder`, `database`, `filter`, `sliders` |
+| **Mystic** (`8`) | `mystic` | 8 | `yin-yang`, `moon-star`, `sparkles`, `flame`, `lotus`, `sword`, `compass`, `scroll` |
+
+---
+
+## Specifications
+
+| Spec | Title | Status |
+| :--- | :--- | :--- |
+| [001](./specs/001-icon-design-system.md) | Icon Design System | `Accepted` |
+| [002](./specs/002-package-architecture.md) | Package & Build Architecture | `Accepted` |
+| [003](./specs/003-mvp-v0.1.0-catalog.md) | MVP v0.1.0 Icon Catalog | `Accepted` |
+| [004](./specs/004-cloudflare-pages-deployment.md) | Cloudflare Pages Deployment | `Accepted` |
+| [005](./specs/005-saas-management-catalog.md) | SaaS & Management Icon Catalog | `Accepted` |
+| [006](./specs/006-npm-auto-publish.md) | Automated npm Publishing (OIDC) | `Accepted` |
+
+---
+
+## Development
 
 ```bash
 npm run validate       # Validate all SVGs & manifest.json against Spec 001
@@ -58,6 +128,19 @@ npm run build          # Build dist/ (ESM, CJS, .d.ts, SVG, CSS, manifest)
 npm run build:preview  # Rebuild preview/ interactive gallery
 ```
 
+---
+
+## Roadmap
+
+- [x] Core UI (`36`), SaaS (`32`), and Mystic (`8`) `24×24` outlined packs
+- [x] Figma Master File sync & Stitch-designed responsive gallery on Cloudflare Pages
+- [x] Zero-dependency ESM/CJS/TypeScript package build & OIDC publish workflow
+- [ ] Additional styles: `24 · Twotone`, `24 · Filled`
+- [ ] Optical sizes: `20 · Mini`, `16 · Micro`
+- [ ] First public npm release (`@zelyro/icons`) + Trusted Publishing binding
+
+---
+
 ## License
 
-MIT
+MIT © [Zelyro](https://github.com/zelyro)
