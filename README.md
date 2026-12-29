@@ -12,7 +12,7 @@ Minimal, consistent, and accessible SVG icons built for **[Zelyro](https://githu
 
 ## Status
 
-**`v0.1.0`** — 36 core `24×24` outlined icons across 5 categories (`navigation`, `actions`, `interface`, `status`, `theme`), validated against Spec 001.
+**`v0.1.0`** — 44 core `24×24` outlined icons across 6 categories (`navigation`, `actions`, `interface`, `status`, `theme`, `mystic`), validated against Spec 001.
 
 ## Scripts
 

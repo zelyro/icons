@@ -192,6 +192,48 @@ const ICONS = [
     name: 'monitor', category: 'theme',
     tags: ['monitor', 'system', 'screen', 'desktop', 'display'],
     body: '<rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8" /><path d="M12 16v4" />'
+  },
+
+  // Mystic / Xianxia (8)
+  {
+    name: 'yin-yang', category: 'mystic',
+    tags: ['yin-yang', 'taijitu', 'balance', 'dao', 'mystic', 'eastern', 'am-duong'],
+    body: '<circle cx="12" cy="12" r="9.5" /><path d="M12 2.5a4.75 4.75 0 0 1 0 9.5 4.75 4.75 0 0 0 0 9.5" /><circle cx="12" cy="7.25" r="1.25" fill="currentColor" stroke="none" /><circle cx="12" cy="16.75" r="1.25" />'
+  },
+  {
+    name: 'moon-star', category: 'mystic',
+    tags: ['moon', 'star', 'night', 'celestial', 'mystic', 'fantasy'],
+    body: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" /><path d="M17.5 4.5v3.5" /><path d="M15.75 6.25h3.5" />'
+  },
+  {
+    name: 'sparkles', category: 'mystic',
+    tags: ['sparkles', 'magic', 'qi', 'aura', 'star', 'mystic', 'xianxia'],
+    body: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" /><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z" />'
+  },
+  {
+    name: 'flame', category: 'mystic',
+    tags: ['flame', 'fire', 'spirit', 'element', 'mystic', 'xianxia'],
+    body: '<path d="M12 21a7 7 0 0 0 7-7c0-4-3-6.5-4.5-10-1 2.2-2.2 3.2-3.5 3.5C11 5.2 10 3.8 9 2.5 7 6.5 5 9.5 5 14a7 7 0 0 0 7 7Z" /><path d="M12 21a3 3 0 0 0 3-3c0-1.7-1.2-2.8-2.3-4.5-.8 1.2-1.8 1.9-2.7 2.5A3 3 0 0 0 12 21Z" />'
+  },
+  {
+    name: 'lotus', category: 'mystic',
+    tags: ['lotus', 'flower', 'zen', 'meditation', 'spirit', 'mystic', 'eastern'],
+    body: '<path d="M12 4.5c2.2 2.4 3.2 5.3 3.2 8.2 0 2.5-1.2 4.8-3.2 6.3-2-1.5-3.2-3.8-3.2-6.3 0-2.9 1-5.8 3.2-8.2Z" /><path d="M12 19c-3.4-.5-6.2-2.3-7.8-5.5 1.8-.8 3.7-.7 5.3.2" /><path d="M12 19c3.4-.5 6.2-2.3 7.8-5.5-1.8-.8-3.7-.7-5.3.2" /><path d="M4.5 19h15" />'
+  },
+  {
+    name: 'sword', category: 'mystic',
+    tags: ['sword', 'blade', 'weapon', 'flying-sword', 'xianxia', 'mystic', 'fantasy'],
+    body: '<path d="M19.5 4.5 10 14" /><path d="M19.5 4.5l-1 4.5L11 16.5 7.5 13 15 5.5l4.5-1Z" /><path d="M6.5 11.5 12.5 17.5" /><path d="M8.5 15.5 5 19" /><path d="M4 18l2 2" />'
+  },
+  {
+    name: 'compass', category: 'mystic',
+    tags: ['compass', 'bagua', 'feng-shui', 'array', 'direction', 'mystic'],
+    body: '<circle cx="12" cy="12" r="9.5" /><polygon points="15.8 8.2 13.8 13.8 8.2 15.8 10.2 10.2 15.8 8.2" /><circle cx="12" cy="12" r="1" />'
+  },
+  {
+    name: 'scroll', category: 'mystic',
+    tags: ['scroll', 'manual', 'talisman', 'scripture', 'mystic', 'xianxia', 'fantasy'],
+    body: '<path d="M8 5a2 2 0 0 0-2 2v11a2 2 0 0 1-2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 1 2-2H8Z" /><path d="M19 5a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1h-3" /><path d="M9.5 9.5h4.5" /><path d="M9.5 13h4.5" /><path d="M9.5 16.5h2.5" />'
   }
 ];
 

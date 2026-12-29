@@ -2,7 +2,7 @@
   "name": "@zelyro/icons",
   "version": "0.1.0",
   "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
-  "count": 36,
+  "count": 44,
   "icons": [
     {
       "name": "arrow-up",
@@ -460,6 +460,123 @@
         "screen",
         "desktop",
         "display"
+      ]
+    },
+    {
+      "name": "yin-yang",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "yin-yang",
+        "taijitu",
+        "balance",
+        "dao",
+        "mystic",
+        "eastern",
+        "am-duong"
+      ]
+    },
+    {
+      "name": "moon-star",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "moon",
+        "star",
+        "night",
+        "celestial",
+        "mystic",
+        "fantasy"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "sparkles",
+        "magic",
+        "qi",
+        "aura",
+        "star",
+        "mystic",
+        "xianxia"
+      ]
+    },
+    {
+      "name": "flame",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "flame",
+        "fire",
+        "spirit",
+        "element",
+        "mystic",
+        "xianxia"
+      ]
+    },
+    {
+      "name": "lotus",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "lotus",
+        "flower",
+        "zen",
+        "meditation",
+        "spirit",
+        "mystic",
+        "eastern"
+      ]
+    },
+    {
+      "name": "sword",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "sword",
+        "blade",
+        "weapon",
+        "flying-sword",
+        "xianxia",
+        "mystic",
+        "fantasy"
+      ]
+    },
+    {
+      "name": "compass",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "compass",
+        "bagua",
+        "feng-shui",
+        "array",
+        "direction",
+        "mystic"
+      ]
+    },
+    {
+      "name": "scroll",
+      "size": 24,
+      "theme": "outlined",
+      "category": "mystic",
+      "tags": [
+        "scroll",
+        "manual",
+        "talisman",
+        "scripture",
+        "mystic",
+        "xianxia",
+        "fantasy"
       ]
     }
   ]
