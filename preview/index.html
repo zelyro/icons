@@ -61,7 +61,8 @@
     html, body { background: var(--bg); color: var(--text); }
     body {
       font-family: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      min-height: 100vh;
+      height: 100vh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
@@ -70,8 +71,23 @@
     .mono { font-family: "DM Mono", monospace; font-variant-numeric: tabular-nums; }
     .num { font-variant-numeric: tabular-nums; }
 
+    /* Subtle Scrollbars */
+    .sidebar::-webkit-scrollbar,
+    .grid::-webkit-scrollbar,
+    .inspector::-webkit-scrollbar { width: 6px; height: 6px; }
+    .sidebar::-webkit-scrollbar-track,
+    .grid::-webkit-scrollbar-track,
+    .inspector::-webkit-scrollbar-track { background: transparent; }
+    .sidebar::-webkit-scrollbar-thumb,
+    .grid::-webkit-scrollbar-thumb,
+    .inspector::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+    .sidebar::-webkit-scrollbar-thumb:hover,
+    .grid::-webkit-scrollbar-thumb:hover,
+    .inspector::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
+
     /* Topbar */
     .topbar {
+      flex-shrink: 0;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -140,7 +156,9 @@
       flex: 1;
       display: grid;
       grid-template-columns: 268px minmax(0, 1fr) 336px;
-      min-height: calc(100vh - 58px);
+      height: calc(100vh - 58px);
+      min-height: 0;
+      overflow: hidden;
     }
 
     /* Left Sidebar */
@@ -151,6 +169,10 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
     }
     .sec-head {
       display: flex;
@@ -258,12 +280,16 @@
       display: flex;
       flex-direction: column;
       min-width: 0;
-      padding: 18px 22px 48px;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+      padding: 18px 22px 0;
       gap: 14px;
     }
 
     /* Tier 1: Icon Set / Pack Tabs */
     .pack-tabs {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -314,6 +340,7 @@
 
     /* Search + Tier 2 Style Tabs Toolbar */
     .toolbar {
+      flex-shrink: 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -416,6 +443,7 @@
     }
 
     .results-row {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -426,9 +454,16 @@
 
     /* Compact High-Density Icon Grid */
     .grid {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      align-content: start;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
       gap: 9px;
+      padding: 2px 6px 32px 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
     }
     .tile {
       position: relative;
@@ -520,6 +555,10 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      height: 100%;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
     }
     .insp-head {
       display: flex;
@@ -649,8 +688,11 @@
 
     /* Tablet (<= 1120px) */
     @media (max-width: 1120px) {
-      .shell { grid-template-columns: 1fr; }
+      body { height: auto; overflow: auto; }
+      .shell { grid-template-columns: 1fr; height: auto; min-height: calc(100vh - 58px); overflow: visible; }
       .sidebar {
+        height: auto;
+        overflow-y: visible;
         border-right: none;
         border-bottom: 1px solid var(--border);
         padding: 14px 18px;
@@ -660,9 +702,11 @@
       .cat-list::-webkit-scrollbar { display: none; }
       .cat-btn { width: auto; border-color: var(--border); background: var(--surface-low); white-space: nowrap; gap: 6px; }
       .customizer { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); align-items: center; }
-      .workspace { padding: 16px 18px 260px; }
-      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .workspace { height: auto; overflow: visible; padding: 16px 18px 260px; }
+      .grid { flex: none; overflow-y: visible; padding: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .inspector {
+        height: auto;
+        overflow-y: visible;
         position: fixed;
         left: 0;
         right: 0;
