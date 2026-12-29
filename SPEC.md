@@ -1,7 +1,9 @@
 # Zelyro Icons — Specifications
 
-**Status:** Draft (awaiting approval before implementation)
+**Status:** Accepted (v0.1.0 implemented)
 **Repository:** `zelyro/icons`
+**Live Gallery:** https://zelyro-icons.pages.dev
+**Figma Master File:** https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx
 **Methodology:** Spec-driven development (SDD)
 
 Every feature, visual rule, icon batch, and package output in `zelyro/icons` starts as a specification document under `specs/`. Implementation only begins once the relevant spec is marked **Accepted**.
@@ -10,9 +12,9 @@ Every feature, visual rule, icon batch, and package output in `zelyro/icons` sta
 
 | ID | Title | Status | Summary |
 | :--- | :--- | :--- | :--- |
-| [001](./specs/001-icon-design-system.md) | Icon Design System | `Draft` | Grid, keylines, stroke rules, Lucide/AntD/Heroicons benchmarks, sizes, naming |
-| [002](./specs/002-package-architecture.md) | Package & Build Architecture | `Draft` | Directory layout, validator, Lucide/AntD/Heroicons API, sub-path exports |
-| [003](./specs/003-mvp-v0.1.0-catalog.md) | MVP v0.1.0 Icon Catalog | `Draft` | Initial 36 core icons across 5 categories and acceptance criteria |
+| [001](./specs/001-icon-design-system.md) | Icon Design System | `Accepted` | Grid, keylines, stroke rules, Lucide/AntD/Heroicons benchmarks, sizes, naming |
+| [002](./specs/002-package-architecture.md) | Package & Build Architecture | `Accepted` | Directory layout, validator, Lucide/AntD/Heroicons API, sub-path exports |
+| [003](./specs/003-mvp-v0.1.0-catalog.md) | MVP v0.1.0 Icon Catalog | `Accepted` | Initial 36 core icons across 5 categories and acceptance criteria |
 | [004](./specs/004-cloudflare-pages-deployment.md) | Cloudflare Pages Deployment | `Accepted` | Static gallery hosting, headers, redirects, Wrangler & CI config |
 
 ## Decisions To Confirm

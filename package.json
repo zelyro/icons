@@ -1,0 +1,24 @@
+{
+  "name": "@zelyro/icons",
+  "version": "0.1.0",
+  "description": "Minimal, consistent, and accessible SVG icons inspired by Lucide, Ant Design Icons, and Heroicons.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zelyro/icons.git"
+  },
+  "homepage": "https://zelyro-icons.pages.dev",
+  "scripts": {
+    "validate": "node scripts/validate-icons.mjs",
+    "build:preview": "node scripts/build-preview.mjs"
+  },
+  "keywords": [
+    "icons",
+    "svg",
+    "react",
+    "ui",
+    "zelyro"
+  ]
+}

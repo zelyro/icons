@@ -1,0 +1,466 @@
+{
+  "name": "@zelyro/icons",
+  "version": "0.1.0",
+  "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
+  "count": 36,
+  "icons": [
+    {
+      "name": "arrow-up",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "arrow",
+        "up",
+        "north",
+        "top",
+        "direction"
+      ]
+    },
+    {
+      "name": "arrow-down",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "arrow",
+        "down",
+        "south",
+        "bottom",
+        "direction"
+      ]
+    },
+    {
+      "name": "arrow-left",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "arrow",
+        "left",
+        "back",
+        "previous",
+        "direction"
+      ]
+    },
+    {
+      "name": "arrow-right",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "arrow",
+        "right",
+        "next",
+        "forward",
+        "direction"
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "chevron",
+        "up",
+        "collapse",
+        "arrow"
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "chevron",
+        "down",
+        "expand",
+        "dropdown",
+        "arrow"
+      ]
+    },
+    {
+      "name": "chevron-left",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "chevron",
+        "left",
+        "back",
+        "previous"
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "size": 24,
+      "theme": "outlined",
+      "category": "navigation",
+      "tags": [
+        "chevron",
+        "right",
+        "next",
+        "forward"
+      ]
+    },
+    {
+      "name": "plus",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "plus",
+        "add",
+        "create",
+        "new"
+      ]
+    },
+    {
+      "name": "minus",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "minus",
+        "remove",
+        "subtract",
+        "dash"
+      ]
+    },
+    {
+      "name": "x",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "close",
+        "cancel",
+        "dismiss",
+        "remove",
+        "cross"
+      ]
+    },
+    {
+      "name": "check",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "check",
+        "done",
+        "success",
+        "confirm",
+        "tick"
+      ]
+    },
+    {
+      "name": "search",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "search",
+        "find",
+        "magnifier",
+        "lookup",
+        "filter"
+      ]
+    },
+    {
+      "name": "copy",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "copy",
+        "duplicate",
+        "clipboard",
+        "clone"
+      ]
+    },
+    {
+      "name": "trash",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "trash",
+        "delete",
+        "remove",
+        "bin",
+        "discard"
+      ]
+    },
+    {
+      "name": "edit",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "edit",
+        "pencil",
+        "modify",
+        "write",
+        "update"
+      ]
+    },
+    {
+      "name": "download",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "download",
+        "save",
+        "export",
+        "arrow-down"
+      ]
+    },
+    {
+      "name": "upload",
+      "size": 24,
+      "theme": "outlined",
+      "category": "actions",
+      "tags": [
+        "upload",
+        "import",
+        "share",
+        "arrow-up"
+      ]
+    },
+    {
+      "name": "menu",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "menu",
+        "hamburger",
+        "navigation",
+        "bars",
+        "list"
+      ]
+    },
+    {
+      "name": "settings",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "settings",
+        "gear",
+        "cog",
+        "preferences",
+        "config"
+      ]
+    },
+    {
+      "name": "home",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "home",
+        "house",
+        "dashboard",
+        "main"
+      ]
+    },
+    {
+      "name": "user",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "user",
+        "person",
+        "profile",
+        "account",
+        "avatar"
+      ]
+    },
+    {
+      "name": "bell",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "bell",
+        "notification",
+        "alert",
+        "ring"
+      ]
+    },
+    {
+      "name": "eye",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "eye",
+        "view",
+        "show",
+        "visible",
+        "preview"
+      ]
+    },
+    {
+      "name": "eye-off",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "eye-off",
+        "hide",
+        "hidden",
+        "invisible",
+        "password"
+      ]
+    },
+    {
+      "name": "lock",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "lock",
+        "security",
+        "password",
+        "private",
+        "secure"
+      ]
+    },
+    {
+      "name": "external-link",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "external",
+        "link",
+        "open",
+        "new-tab",
+        "out"
+      ]
+    },
+    {
+      "name": "layers",
+      "size": 24,
+      "theme": "outlined",
+      "category": "interface",
+      "tags": [
+        "layers",
+        "stack",
+        "ui",
+        "design",
+        "components"
+      ]
+    },
+    {
+      "name": "info",
+      "size": 24,
+      "theme": "outlined",
+      "category": "status",
+      "tags": [
+        "info",
+        "information",
+        "help",
+        "about",
+        "circle"
+      ]
+    },
+    {
+      "name": "alert-circle",
+      "size": 24,
+      "theme": "outlined",
+      "category": "status",
+      "tags": [
+        "alert",
+        "warning",
+        "error",
+        "exclamation",
+        "circle"
+      ]
+    },
+    {
+      "name": "alert-triangle",
+      "size": 24,
+      "theme": "outlined",
+      "category": "status",
+      "tags": [
+        "alert",
+        "warning",
+        "danger",
+        "caution",
+        "triangle"
+      ]
+    },
+    {
+      "name": "check-circle",
+      "size": 24,
+      "theme": "outlined",
+      "category": "status",
+      "tags": [
+        "check",
+        "success",
+        "verified",
+        "done",
+        "circle"
+      ]
+    },
+    {
+      "name": "loader",
+      "size": 24,
+      "theme": "outlined",
+      "category": "status",
+      "tags": [
+        "loader",
+        "spinner",
+        "loading",
+        "progress",
+        "sync"
+      ]
+    },
+    {
+      "name": "sun",
+      "size": 24,
+      "theme": "outlined",
+      "category": "theme",
+      "tags": [
+        "sun",
+        "light",
+        "mode",
+        "day",
+        "brightness"
+      ]
+    },
+    {
+      "name": "moon",
+      "size": 24,
+      "theme": "outlined",
+      "category": "theme",
+      "tags": [
+        "moon",
+        "dark",
+        "mode",
+        "night",
+        "theme"
+      ]
+    },
+    {
+      "name": "monitor",
+      "size": 24,
+      "theme": "outlined",
+      "category": "theme",
+      "tags": [
+        "monitor",
+        "system",
+        "screen",
+        "desktop",
+        "display"
+      ]
+    }
+  ]
+}
