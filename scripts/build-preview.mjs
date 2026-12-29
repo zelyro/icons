@@ -12,7 +12,8 @@ const items = manifest.icons.map((meta) => {
     .split('-')
     .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join('');
-  const pack = meta.category === 'mystic' ? 'mystic' : 'core';
+  const SAAS_CATS = new Set(['analytics', 'organization', 'commerce', 'operations', 'documents']);
+  const pack = meta.category === 'mystic' ? 'mystic' : SAAS_CATS.has(meta.category) ? 'saas' : 'core';
   return { ...meta, pack, pascal, inner };
 });
 
@@ -366,6 +367,24 @@ const html = `<!DOCTYPE html>
     }
     .search-input::placeholder { color: var(--text-muted); }
     .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .search-clear {
+      position: absolute;
+      right: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-high);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .search-clear:hover { color: var(--text); background: var(--border-strong); }
+    .search-clear.visible { display: inline-flex; }
     .kbd {
       position: absolute;
       right: 10px;
@@ -475,13 +494,34 @@ const html = `<!DOCTYPE html>
     .tile-pack-dot {
       position: absolute;
       top: 7px;
-      right: 7px;
+      left: 7px;
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: var(--tertiary);
-      opacity: 0.7;
+      opacity: 0.75;
     }
+    .tile-pack-dot.saas { background: var(--secondary); }
+    .tile-copy {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-lowest);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 120ms ease, color 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+    .tile:hover .tile-copy, .tile:focus-within .tile-copy, .tile-copy.copied { opacity: 1; }
+    .tile-copy:hover { color: var(--primary); border-color: var(--primary); background: var(--surface-high); }
+    .tile-copy.copied { color: #10b981; border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.12); }
     .empty {
       grid-column: 1 / -1;
       text-align: center;
@@ -775,6 +815,9 @@ const html = `<!DOCTYPE html>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.1-4.1"/></svg>
           </span>
           <input id="search" class="search-input" type="search" autocomplete="off" placeholder="Search icons by name or keyword..." />
+          <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
           <span class="kbd mono">Ctrl K</span>
         </div>
 
@@ -844,6 +887,8 @@ let selectedIcon = null;
 const $ = (id) => document.getElementById(id);
 const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2m-6.4-15.4 1.4 1.4m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17m10-10 1.4-1.4"/></svg>';
 const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.4 14.3A8.5 8.5 0 0 1 9.7 3.6a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>';
+const COPY_MINI_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const CHECK_MINI_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
 function showToast(msg) {
   const t = $('toast');
@@ -874,10 +919,12 @@ function copyText(text, label) {
 
 function renderPackTabs() {
   const coreCount = ICONS.filter(i => i.pack === 'core').length;
+  const saasCount = ICONS.filter(i => i.pack === 'saas').length;
   const mysticCount = ICONS.filter(i => i.pack === 'mystic').length;
   const defs = [
     { id: 'all', label: 'All', count: ICONS.length },
     { id: 'core', label: 'Core UI', count: coreCount },
+    { id: 'saas', label: 'SaaS', count: saasCount },
     { id: 'mystic', label: 'Mystic', count: mysticCount }
   ];
   const host = $('packTabs');
@@ -950,6 +997,7 @@ function closeInspector() {
 
 function renderGrid() {
   const q = $('search').value.trim().toLowerCase();
+  $('searchClear').classList.toggle('visible', q.length > 0);
   const s = Number($('size').value);
   const sw = Number($('stroke').value);
   $('sizeVal').textContent = s + 'px';
@@ -977,8 +1025,30 @@ function renderGrid() {
     b.type = 'button';
     b.className = 'tile' + (selectedIcon && selectedIcon.name === icon.name ? ' active' : '');
     const isSpin = $('spin').checked && icon.name === 'loader';
-    const dot = icon.pack === 'mystic' ? '<span class="tile-pack-dot" title="Mystic pack"></span>' : '';
-    b.innerHTML = dot + '<div class="tile-icon">' + buildSvg(icon, s, sw, activeColor, isSpin ? 'spin' : '') + '</div><span class="tile-name">' + icon.name + '</span>';
+    const dot = icon.pack === 'mystic'
+      ? '<span class="tile-pack-dot" title="Mystic pack"></span>'
+      : icon.pack === 'saas'
+        ? '<span class="tile-pack-dot saas" title="SaaS pack"></span>'
+        : '';
+    b.innerHTML =
+      dot +
+      '<span class="tile-copy" role="button" tabindex="0" title="Copy SVG" aria-label="Copy ' + icon.name + ' SVG">' + COPY_MINI_SVG + '</span>' +
+      '<div class="tile-icon">' + buildSvg(icon, s, sw, activeColor, isSpin ? 'spin' : '') + '</div>' +
+      '<span class="tile-name">' + icon.name + '</span>';
+    const copyEl = b.querySelector('.tile-copy');
+    copyEl.onclick = (e) => {
+      e.stopPropagation();
+      const svgText = buildSvg(icon, Number($('size').value), Number($('stroke').value), activeColor);
+      navigator.clipboard.writeText(svgText).then(() => {
+        showToast('Copied ' + icon.name + ' SVG');
+        copyEl.classList.add('copied');
+        copyEl.innerHTML = CHECK_MINI_SVG;
+        setTimeout(() => {
+          copyEl.classList.remove('copied');
+          copyEl.innerHTML = COPY_MINI_SVG;
+        }, 1200);
+      });
+    };
     b.onclick = () => openInspector(icon, true);
     grid.appendChild(b);
   }
@@ -1013,6 +1083,11 @@ $('btnDownload').onclick = () => {
 
 $('closeInsp').onclick = closeInspector;
 $('backdrop').onclick = closeInspector;
+$('searchClear').onclick = () => {
+  $('search').value = '';
+  $('search').focus();
+  renderGrid();
+};
 $('btnMobileCustomize').onclick = () => $('sidebar').classList.toggle('open');
 
 document.querySelectorAll('.style-tab').forEach(btn => {

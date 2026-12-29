@@ -1,8 +1,8 @@
 {
   "name": "@zelyro/icons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
-  "count": 44,
+  "count": 76,
   "icons": [
     {
       "name": "arrow-up",
@@ -577,6 +577,480 @@
         "mystic",
         "xianxia",
         "fantasy"
+      ]
+    },
+    {
+      "name": "layout-dashboard",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "dashboard",
+        "layout",
+        "overview",
+        "panel",
+        "admin",
+        "saas",
+        "tong-quan"
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "chart",
+        "bar",
+        "analytics",
+        "report",
+        "metrics",
+        "statistics",
+        "bao-cao"
+      ]
+    },
+    {
+      "name": "pie-chart",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "chart",
+        "pie",
+        "donut",
+        "analytics",
+        "share",
+        "ratio",
+        "bieu-do"
+      ]
+    },
+    {
+      "name": "trending-up",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "trend",
+        "growth",
+        "increase",
+        "kpi",
+        "revenue",
+        "up",
+        "tang-truong"
+      ]
+    },
+    {
+      "name": "activity",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "activity",
+        "pulse",
+        "monitor",
+        "health",
+        "performance",
+        "hoat-dong"
+      ]
+    },
+    {
+      "name": "gauge",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "gauge",
+        "speed",
+        "kpi",
+        "meter",
+        "performance",
+        "hieu-suat"
+      ]
+    },
+    {
+      "name": "users",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "users",
+        "team",
+        "people",
+        "hrm",
+        "employee",
+        "group",
+        "nhan-su"
+      ]
+    },
+    {
+      "name": "user-plus",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "user",
+        "add",
+        "invite",
+        "recruit",
+        "hrm",
+        "member",
+        "tuyen-dung"
+      ]
+    },
+    {
+      "name": "user-check",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "user",
+        "approve",
+        "verify",
+        "attendance",
+        "hrm",
+        "active",
+        "cham-cong"
+      ]
+    },
+    {
+      "name": "shield",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "shield",
+        "security",
+        "permission",
+        "role",
+        "rbac",
+        "protect",
+        "phan-quyen"
+      ]
+    },
+    {
+      "name": "shield-check",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "shield",
+        "verified",
+        "security",
+        "approved",
+        "compliance",
+        "bao-mat"
+      ]
+    },
+    {
+      "name": "key",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "key",
+        "access",
+        "api",
+        "token",
+        "password",
+        "auth",
+        "khoa"
+      ]
+    },
+    {
+      "name": "building",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "building",
+        "company",
+        "office",
+        "department",
+        "org",
+        "enterprise",
+        "cong-ty"
+      ]
+    },
+    {
+      "name": "briefcase",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "briefcase",
+        "business",
+        "job",
+        "project",
+        "crm",
+        "work",
+        "du-an"
+      ]
+    },
+    {
+      "name": "wallet",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "wallet",
+        "salary",
+        "payroll",
+        "finance",
+        "balance",
+        "money",
+        "luong"
+      ]
+    },
+    {
+      "name": "credit-card",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "card",
+        "payment",
+        "billing",
+        "subscription",
+        "checkout",
+        "thanh-toan"
+      ]
+    },
+    {
+      "name": "receipt",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "receipt",
+        "invoice",
+        "bill",
+        "tax",
+        "order",
+        "quote",
+        "hoa-don"
+      ]
+    },
+    {
+      "name": "shopping-cart",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "cart",
+        "order",
+        "purchase",
+        "ecommerce",
+        "buy",
+        "pos",
+        "don-hang"
+      ]
+    },
+    {
+      "name": "tag",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "tag",
+        "price",
+        "label",
+        "sku",
+        "promotion",
+        "discount",
+        "gia"
+      ]
+    },
+    {
+      "name": "percent",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "percent",
+        "discount",
+        "tax",
+        "vat",
+        "commission",
+        "rate",
+        "chiet-khau"
+      ]
+    },
+    {
+      "name": "package",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "package",
+        "product",
+        "box",
+        "inventory",
+        "sku",
+        "shipment",
+        "san-pham"
+      ]
+    },
+    {
+      "name": "warehouse",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "warehouse",
+        "stock",
+        "inventory",
+        "storage",
+        "erp",
+        "depot",
+        "kho"
+      ]
+    },
+    {
+      "name": "truck",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "truck",
+        "delivery",
+        "shipping",
+        "logistics",
+        "transport",
+        "giao-hang"
+      ]
+    },
+    {
+      "name": "calendar",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "calendar",
+        "date",
+        "schedule",
+        "shift",
+        "leave",
+        "event",
+        "lich"
+      ]
+    },
+    {
+      "name": "clock",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "clock",
+        "time",
+        "timesheet",
+        "deadline",
+        "duration",
+        "history",
+        "gio"
+      ]
+    },
+    {
+      "name": "clipboard-list",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "clipboard",
+        "task",
+        "checklist",
+        "plan",
+        "audit",
+        "form",
+        "ke-hoach"
+      ]
+    },
+    {
+      "name": "file-text",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "file",
+        "document",
+        "contract",
+        "note",
+        "report",
+        "pdf",
+        "tai-lieu"
+      ]
+    },
+    {
+      "name": "file-spreadsheet",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "excel",
+        "spreadsheet",
+        "sheet",
+        "csv",
+        "xlsx",
+        "table",
+        "export",
+        "bang-tinh"
+      ]
+    },
+    {
+      "name": "folder",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "folder",
+        "directory",
+        "archive",
+        "group",
+        "files",
+        "thu-muc"
+      ]
+    },
+    {
+      "name": "database",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "database",
+        "storage",
+        "server",
+        "data",
+        "sql",
+        "backup",
+        "du-lieu"
+      ]
+    },
+    {
+      "name": "filter",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "filter",
+        "funnel",
+        "refine",
+        "sort",
+        "query",
+        "table",
+        "loc"
+      ]
+    },
+    {
+      "name": "sliders",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "sliders",
+        "controls",
+        "preferences",
+        "config",
+        "tune",
+        "tuy-chinh"
       ]
     }
   ]

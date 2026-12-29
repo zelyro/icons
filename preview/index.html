@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zelyro Icons — @zelyro/icons v0.1.0</title>
+  <title>Zelyro Icons — @zelyro/icons v0.2.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -344,6 +344,24 @@
     }
     .search-input::placeholder { color: var(--text-muted); }
     .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .search-clear {
+      position: absolute;
+      right: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: var(--surface-high);
+      color: var(--text-secondary);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .search-clear:hover { color: var(--text); background: var(--border-strong); }
+    .search-clear.visible { display: inline-flex; }
     .kbd {
       position: absolute;
       right: 10px;
@@ -453,13 +471,34 @@
     .tile-pack-dot {
       position: absolute;
       top: 7px;
-      right: 7px;
+      left: 7px;
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: var(--tertiary);
-      opacity: 0.7;
+      opacity: 0.75;
     }
+    .tile-pack-dot.saas { background: var(--secondary); }
+    .tile-copy {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-lowest);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 120ms ease, color 120ms ease, border-color 120ms ease, background 120ms ease;
+    }
+    .tile:hover .tile-copy, .tile:focus-within .tile-copy, .tile-copy.copied { opacity: 1; }
+    .tile-copy:hover { color: var(--primary); border-color: var(--primary); background: var(--surface-high); }
+    .tile-copy.copied { color: #10b981; border-color: rgba(16, 185, 129, 0.5); background: rgba(16, 185, 129, 0.12); }
     .empty {
       grid-column: 1 / -1;
       text-align: center;
@@ -680,7 +719,7 @@
         </defs>
       </svg>
       <span>zelyro <span class="brand-sep">/</span> icons</span>
-      <span class="ver mono">v0.1.0</span>
+      <span class="ver mono">v0.2.0</span>
     </a>
 
     <div class="nav-right">
@@ -753,6 +792,9 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.1-4.1"/></svg>
           </span>
           <input id="search" class="search-input" type="search" autocomplete="off" placeholder="Search icons by name or keyword..." />
+          <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
           <span class="kbd mono">Ctrl K</span>
         </div>
 
@@ -766,7 +808,7 @@
       </div>
 
       <div class="results-row">
-        <span id="resultsCount" class="num">Showing <strong>44</strong> of 44 icons</span>
+        <span id="resultsCount" class="num">Showing <strong>76</strong> of 76 icons</span>
         <span class="desktop-only">Spec-driven · Lucide · AntD · Heroicons</span>
       </div>
 

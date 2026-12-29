@@ -7,6 +7,8 @@ let selectedIcon = null;
 const $ = (id) => document.getElementById(id);
 const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2m-6.4-15.4 1.4 1.4m10 10 1.4 1.4M3 12h2m14 0h2M5.6 18.4 7 17m10-10 1.4-1.4"/></svg>';
 const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.4 14.3A8.5 8.5 0 0 1 9.7 3.6a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>';
+const COPY_MINI_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const CHECK_MINI_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
 
 function showToast(msg) {
   const t = $('toast');
@@ -37,10 +39,12 @@ function copyText(text, label) {
 
 function renderPackTabs() {
   const coreCount = ICONS.filter(i => i.pack === 'core').length;
+  const saasCount = ICONS.filter(i => i.pack === 'saas').length;
   const mysticCount = ICONS.filter(i => i.pack === 'mystic').length;
   const defs = [
     { id: 'all', label: 'All', count: ICONS.length },
     { id: 'core', label: 'Core UI', count: coreCount },
+    { id: 'saas', label: 'SaaS', count: saasCount },
     { id: 'mystic', label: 'Mystic', count: mysticCount }
   ];
   const host = $('packTabs');
@@ -113,6 +117,7 @@ function closeInspector() {
 
 function renderGrid() {
   const q = $('search').value.trim().toLowerCase();
+  $('searchClear').classList.toggle('visible', q.length > 0);
   const s = Number($('size').value);
   const sw = Number($('stroke').value);
   $('sizeVal').textContent = s + 'px';
@@ -140,8 +145,30 @@ function renderGrid() {
     b.type = 'button';
     b.className = 'tile' + (selectedIcon && selectedIcon.name === icon.name ? ' active' : '');
     const isSpin = $('spin').checked && icon.name === 'loader';
-    const dot = icon.pack === 'mystic' ? '<span class="tile-pack-dot" title="Mystic pack"></span>' : '';
-    b.innerHTML = dot + '<div class="tile-icon">' + buildSvg(icon, s, sw, activeColor, isSpin ? 'spin' : '') + '</div><span class="tile-name">' + icon.name + '</span>';
+    const dot = icon.pack === 'mystic'
+      ? '<span class="tile-pack-dot" title="Mystic pack"></span>'
+      : icon.pack === 'saas'
+        ? '<span class="tile-pack-dot saas" title="SaaS pack"></span>'
+        : '';
+    b.innerHTML =
+      dot +
+      '<span class="tile-copy" role="button" tabindex="0" title="Copy SVG" aria-label="Copy ' + icon.name + ' SVG">' + COPY_MINI_SVG + '</span>' +
+      '<div class="tile-icon">' + buildSvg(icon, s, sw, activeColor, isSpin ? 'spin' : '') + '</div>' +
+      '<span class="tile-name">' + icon.name + '</span>';
+    const copyEl = b.querySelector('.tile-copy');
+    copyEl.onclick = (e) => {
+      e.stopPropagation();
+      const svgText = buildSvg(icon, Number($('size').value), Number($('stroke').value), activeColor);
+      navigator.clipboard.writeText(svgText).then(() => {
+        showToast('Copied ' + icon.name + ' SVG');
+        copyEl.classList.add('copied');
+        copyEl.innerHTML = CHECK_MINI_SVG;
+        setTimeout(() => {
+          copyEl.classList.remove('copied');
+          copyEl.innerHTML = COPY_MINI_SVG;
+        }, 1200);
+      });
+    };
     b.onclick = () => openInspector(icon, true);
     grid.appendChild(b);
   }
@@ -176,6 +203,11 @@ $('btnDownload').onclick = () => {
 
 $('closeInsp').onclick = closeInspector;
 $('backdrop').onclick = closeInspector;
+$('searchClear').onclick = () => {
+  $('search').value = '';
+  $('search').focus();
+  renderGrid();
+};
 $('btnMobileCustomize').onclick = () => $('sidebar').classList.toggle('open');
 
 document.querySelectorAll('.style-tab').forEach(btn => {
