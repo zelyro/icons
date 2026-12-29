@@ -1,0 +1,64 @@
+# AGENTS.md — `@zelyro/icons`
+
+Operational guide for AI agents working in `zelyro/icons`. Follow these instructions end-to-end so the user does not have to run manual steps that tools/MCPs can perform directly.
+
+## Project Overview
+
+- **Repo:** `https://github.com/zelyro/icons` (branch: `main`)
+- **Live Gallery:** `https://zelyro-icons.pages.dev` (Cloudflare Pages Direct Upload, project `zelyro-icons`)
+- **Figma Master File:** `https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx` (`fileKey: dUM1jhwDuAZalMMf1i0skx`)
+- **Stitch Design Project:** `16386029119867329188`
+- **Methodology:** Spec-driven development (SDD) — see [`SPEC.md`](./SPEC.md) and `specs/`
+
+## Standard Workflow (End-to-End)
+
+1. **Spec first:** Document any new icon batch, visual rule, or UX feature in `specs/` and update `SPEC.md` before changing icons or scripts.
+2. **Icon generation & rules:**
+   - Canvas: `24×24` outlined SVGs (`viewBox="0 0 24 24"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="1.75"`, `stroke-linecap="round"`, `stroke-linejoin="round"`).
+   - Naming: `kebab-case` filenames, PascalCase React names.
+   - Include bilingual search tags (English + accent-free Vietnamese) in `manifest.json` where helpful.
+3. **Validate & build preview:**
+   ```powershell
+   npm run validate       # node scripts/validate-icons.mjs (must pass with 0 errors)
+   npm run build:preview  # node scripts/build-preview.mjs (outputs preview/index.html, app.js, icons.json)
+   ```
+4. **Sync Figma Master File** (when adding/updating icons):
+   - Use the `figma_figma` MCP (`create_session` + `use_figma`) to keep `dUM1jhwDuAZalMMf1i0skx` in sync with `icons/` and `manifest.json`.
+   - Load the `figma-use` skill before calling `use_figma`.
+   - Set `fills = []` on wrapper auto-layout frames (they default to white), and verify visually with `get_screenshot`.
+5. **Commit & push to GitHub:**
+   - Stage updated specs, SVGs, `manifest.json`, scripts, `preview/`, and docs.
+   - Commit using Conventional Commits (e.g., `feat: add ...`) and push to `origin main`.
+6. **Deploy to Cloudflare Pages directly via MCP (do NOT stop at `wrangler login`):**
+   - `zelyro-icons` is a **Direct Upload** Pages project (no Git auto-deploy, no GitHub Actions workflow — `.github/workflows/deploy-pages.yml` was intentionally removed).
+   - Local `npx wrangler` is typically not logged in. **Always deploy directly using `cloudflare_cloudflare/execute`** when the MCP is available and authenticated (fall back to asking the user to run `npx wrangler pages deploy preview --project-name=zelyro-icons` only if the Cloudflare MCP is unavailable or unauthenticated).
+
+## Cloudflare Pages Direct Upload Recipe (via `cloudflare_cloudflare` MCP)
+
+1. Verify auth & resolve `accountId` via `cloudflare_cloudflare/whoami` or `GET /accounts`.
+2. Read the exact current contents of:
+   - `preview/index.html` (`text/html; charset=utf-8`)
+   - `preview/app.js` (`application/javascript; charset=utf-8`)
+   - `preview/icons.json` (`application/json; charset=utf-8`)
+   - `preview/_headers` and `preview/_redirects` (`text/plain`)
+3. Inside `cloudflare_cloudflare/execute`:
+   - Pass the raw UTF-8 strings using `String.raw` (only when the file contains no backticks or `${`) — **never hand-type base64**.
+   - Encode with `new TextEncoder().encode(...)`, compute each 32-hex SHA-256 key via `crypto.subtle.digest("SHA-256", bytes)`, and base64-encode bytes in chunks (`0x8000`) to avoid stack overflow.
+   - Note: `execute` blocks `fetch()` to external URLs, so file content must be passed in the script body.
+   - Always ensure changed files produce a new hash key (Cloudflare Pages skips overwriting existing content-addressed hash keys).
+4. Execute the upload sequence:
+   - `GET /accounts/${accountId}/pages/projects/zelyro-icons/upload-token` -> `jwt`
+   - `POST /pages/assets/upload` with `Authorization: Bearer ${jwt}` and payload `[{ key, value, metadata: { contentType }, base64: true }]`
+   - `POST /pages/assets/upsert-hashes` with `Authorization: Bearer ${jwt}` and `{ hashes }`
+   - `POST /accounts/${accountId}/pages/projects/zelyro-icons/deployments` with `FormData`: `manifest` (JSON map `path -> key`), `branch: "main"`, `commit_message`, `_headers`, `_redirects`.
+5. **Verify the live site after deploying:**
+   - Check HTTP `200` for `https://zelyro-icons.pages.dev/`, `/app.js`, and `/icons.json`.
+   - Run `node --check` on the downloaded live `app.js`.
+   - Parse the downloaded live `icons.json` and confirm the total icon count and pack breakdown match `manifest.json`.
+   - Report the production URL, deployment URL, deployment ID, and verified counts.
+
+## Conventions & Safety
+
+- Keep `preview/` split into `index.html`, `app.js`, and `icons.json` (do not inline everything into a single HTML file).
+- Do not commit secrets, API tokens, or personal credentials to the repository.
+- Communicate with the user in Vietnamese unless they switch language.
