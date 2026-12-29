@@ -57,6 +57,26 @@ Operational guide for AI agents working in `zelyro/icons`. Follow these instruct
    - Parse the downloaded live `icons.json` and confirm the total icon count and pack breakdown match `manifest.json`.
    - Report the production URL, deployment URL, deployment ID, and verified counts.
 
+## When to Publish to npm (Release Policy)
+
+Follow [Spec 006](./specs/006-npm-auto-publish.md). Use **GitHub Actions Trusted Publishing (OIDC)** (`publish.yml` with `--provenance`) — do **not** create or commit long-lived `NPM_TOKEN` secrets.
+
+### Do NOT publish to npm when:
+- Pushing regular changes to `main` (docs, `AGENTS.md`, `README.md`, `specs/`).
+- Only tweaking the preview gallery UI/CSS (`preview/`, `scripts/build-preview.mjs`).
+- Adding draft/WIP icons or before the user explicitly asks to release a version.
+
+### Publish to npm ONLY when ALL of the following are true:
+1. The user explicitly requests a release/publish (e.g., *"release v0.3.0"* or *"publish npm"*).
+2. All relevant specs under `specs/` are `Accepted`.
+3. `npm run validate` passes with **0 errors**, and `package.json` + `manifest.json` versions match the target SemVer:
+   - `patch` (`0.2.x`): path refinements, stroke tweaks, tag/metadata fixes.
+   - `minor` (`0.x.0`): new icons, new pack/category, non-breaking API additions.
+   - `major` (`x.0.0`): breaking renames/removals or API changes.
+4. The first-time manual bootstrap (`npm publish --access public`) and Trusted Publisher binding (`zelyro/icons` → `publish.yml`) have already been completed on `npmjs.com`.
+5. Cut and push the matching tag (`git tag vX.Y.Z && git push origin vX.Y.Z`) to trigger `.github/workflows/publish.yml`.
+6. After publish, verify with `npm view @zelyro/icons version` and confirm the GitHub Actions run is green.
+
 ## Conventions & Safety
 
 - Keep `preview/` split into `index.html`, `app.js`, and `icons.json` (do not inline everything into a single HTML file).
