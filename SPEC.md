@@ -17,7 +17,7 @@ Every feature, visual rule, icon batch, and package output in `zelyro/icons` sta
 | [003](./specs/003-mvp-v0.1.0-catalog.md) | MVP v0.1.0 Icon Catalog | `Accepted` | Initial 36 core icons across 5 categories and acceptance criteria |
 | [004](./specs/004-cloudflare-pages-deployment.md) | Cloudflare Pages Deployment | `Accepted` | Static gallery hosting, headers, redirects, Wrangler & CI config |
 | [005](./specs/005-saas-management-catalog.md) | SaaS & Management Icon Catalog | `Accepted` | 32 new SaaS/ERP/HRM/CRM icons across 5 categories + gallery UX upgrades |
-| [006](./specs/006-npm-auto-publish.md) | Automated npm Publishing (OIDC) | `Proposed` | Token-less GitHub Actions publish on `v*` tags, SemVer policy, provenance |
+| [006](./specs/006-npm-auto-publish.md) | Automated npm Publishing (OIDC) | `Accepted` | Token-less GitHub Actions publish on `v*` tags, SemVer policy, provenance |
 
 ## Decisions To Confirm
 

@@ -1,0 +1,45 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Validate, Build & Publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Verify tag matches package.json and manifest.json version
+        shell: bash
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          PKG_VER="$(node -p "require('./package.json').version")"
+          MAN_VER="$(node -p "require('./manifest.json').version")"
+          echo "tag=$TAG_VER pkg=$PKG_VER manifest=$MAN_VER"
+          if [ "$TAG_VER" != "$PKG_VER" ] || [ "$TAG_VER" != "$MAN_VER" ]; then
+            echo "Version mismatch! Expected tag v$PKG_VER matching manifest $MAN_VER." >&2
+            exit 1
+          fi
+
+      - name: Validate icons against Spec 001
+        run: npm run validate
+
+      - name: Build npm package
+        run: npm run build
+
+      - name: Publish to npm with Trusted Publishing (OIDC)
+        run: npm publish --provenance --access public

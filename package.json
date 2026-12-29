@@ -5,20 +5,60 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs"
+    },
+    "./24/outlined": {
+      "types": "./dist/24/outlined/index.d.ts",
+      "import": "./dist/24/outlined/index.mjs",
+      "require": "./dist/24/outlined/index.cjs"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./manifest.json": "./dist/manifest.json",
+    "./svg/*": "./dist/svg/*"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "react": ">=16.8.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/zelyro/icons.git"
   },
   "homepage": "https://zelyro-icons.pages.dev",
+  "bugs": {
+    "url": "https://github.com/zelyro/icons/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "validate": "node scripts/validate-icons.mjs",
-    "build:preview": "node scripts/build-preview.mjs"
+    "build": "node scripts/build.mjs",
+    "build:preview": "node scripts/build-preview.mjs",
+    "prepublishOnly": "npm run validate && npm run build"
   },
   "keywords": [
     "icons",
     "svg",
     "react",
     "ui",
+    "saas",
     "zelyro"
   ]
 }
