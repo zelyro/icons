@@ -513,30 +513,38 @@ const html = `<!DOCTYPE html>
       overflow-y: auto;
       align-content: start;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+      gap: 8px;
       padding: 2px 6px 32px 0;
       scrollbar-width: thin;
       scrollbar-color: var(--border) transparent;
+    }
+    .grid.compact {
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 7px;
     }
     .tile {
       position: relative;
       background: var(--surface-low);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 18px 8px 12px;
+      padding: 16px 8px 11px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       color: var(--text);
-      transition: background 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;
+      transition: background 110ms ease-out, border-color 110ms ease-out;
     }
+    .grid.compact .tile {
+      padding: 14px 4px;
+      gap: 0;
+    }
+    .grid.compact .tile-name { display: none; }
     .tile:hover {
       background: var(--surface);
       border-color: var(--border-strong);
-      transform: translateY(-1px);
     }
     .tile.active {
       background: var(--primary-soft);
@@ -666,6 +674,39 @@ const html = `<!DOCTYPE html>
       background: var(--secondary-soft);
       padding: 2px 6px;
       border-radius: 5px;
+    }
+    .size-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .size-chip {
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: var(--text);
+    }
+    .size-chip span {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+    .shortcut-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .shortcut-hint kbd {
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--surface-low);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
     }
     .code-block {
       background: var(--surface-low);
@@ -866,6 +907,10 @@ const html = `<!DOCTYPE html>
           <input id="absStroke" type="checkbox" />
         </label>
         <label class="toggle-row">
+          <span>Show icon names</span>
+          <input id="showNames" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
           <span>Spin loader preview</span>
           <input id="spin" type="checkbox" />
         </label>
@@ -900,7 +945,7 @@ const html = `<!DOCTYPE html>
 
       <div class="results-row">
         <span id="resultsCount" class="num">Showing <strong>${items.length}</strong> of ${items.length} icons</span>
-        <span class="desktop-only">Spec-driven · Lucide · AntD · Heroicons</span>
+        <span class="desktop-only shortcut-hint"><kbd>Shift</kbd>+Click SVG &nbsp;·&nbsp; <kbd>Ctrl</kbd>+Click Name</span>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -910,6 +955,7 @@ const html = `<!DOCTYPE html>
       <div class="preview-stage" id="inspStage">
         <span class="stage-spec mono" id="inspSpec">24×24 · 1.75</span>
       </div>
+      <div class="size-strip desktop-only" id="inspSizes" aria-label="Optical size preview"></div>
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0;">
         <div class="insp-head">
           <div>
@@ -1047,6 +1093,12 @@ function updateInspector() {
   $('inspStage').innerHTML =
     buildSvg(selectedIcon, 84, sw, activeColor, isSpin ? 'spin' : '') +
     '<span class="stage-spec mono">24×24 · ' + getEffectiveStroke(s, sw) + 'px</span>';
+  const sizesEl = $('inspSizes');
+  if (sizesEl) {
+    sizesEl.innerHTML = [16, 20, 24, 32]
+      .map(px => '<div class="size-chip">' + buildSvg(selectedIcon, px, sw, activeColor, isSpin ? 'spin' : '') + '<span class="mono">' + px + '</span></div>')
+      .join('');
+  }
   $('inspCode').textContent = "import { " + selectedIcon.pascal + " } from '@zelyro/icons';";
 }
 
@@ -1083,6 +1135,7 @@ function renderGrid() {
 
   $('resultsCount').innerHTML = 'Showing <strong>' + list.length + '</strong> of ' + ICONS.length + ' icons';
   const grid = $('grid');
+  grid.classList.toggle('compact', !$('showNames').checked);
   grid.innerHTML = '';
 
   if (!list.length) {
@@ -1121,7 +1174,17 @@ function renderGrid() {
         }, 1200);
       });
     };
-    b.onclick = () => openInspector(icon, true);
+    b.onclick = (e) => {
+      if (e.shiftKey) {
+        copyText(buildSvg(icon, Number($('size').value), Number($('stroke').value), activeColor), 'Copied ' + icon.name + ' SVG');
+        return;
+      }
+      if (e.ctrlKey || e.metaKey) {
+        copyText(icon.name, 'Copied "' + icon.name + '"');
+        return;
+      }
+      openInspector(icon, true);
+    };
     grid.appendChild(b);
   }
   updateInspector();
@@ -1187,6 +1250,7 @@ $('resetBtn').onclick = () => {
   $('size').value = 24;
   $('stroke').value = 1.75;
   $('absStroke').checked = false;
+  $('showNames').checked = true;
   $('spin').checked = false;
   activeColor = 'currentColor';
   document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
@@ -1213,7 +1277,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 ['search', 'size', 'stroke'].forEach(id => $(id).addEventListener('input', renderGrid));
-['absStroke', 'spin'].forEach(id => $(id).addEventListener('change', renderGrid));
+['absStroke', 'showNames', 'spin'].forEach(id => $(id).addEventListener('change', renderGrid));
 
 fetch('./icons.json')
   .then(r => r.json())

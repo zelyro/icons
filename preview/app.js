@@ -99,6 +99,12 @@ function updateInspector() {
   $('inspStage').innerHTML =
     buildSvg(selectedIcon, 84, sw, activeColor, isSpin ? 'spin' : '') +
     '<span class="stage-spec mono">24×24 · ' + getEffectiveStroke(s, sw) + 'px</span>';
+  const sizesEl = $('inspSizes');
+  if (sizesEl) {
+    sizesEl.innerHTML = [16, 20, 24, 32]
+      .map(px => '<div class="size-chip">' + buildSvg(selectedIcon, px, sw, activeColor, isSpin ? 'spin' : '') + '<span class="mono">' + px + '</span></div>')
+      .join('');
+  }
   $('inspCode').textContent = "import { " + selectedIcon.pascal + " } from '@zelyro/icons';";
 }
 
@@ -135,6 +141,7 @@ function renderGrid() {
 
   $('resultsCount').innerHTML = 'Showing <strong>' + list.length + '</strong> of ' + ICONS.length + ' icons';
   const grid = $('grid');
+  grid.classList.toggle('compact', !$('showNames').checked);
   grid.innerHTML = '';
 
   if (!list.length) {
@@ -173,7 +180,17 @@ function renderGrid() {
         }, 1200);
       });
     };
-    b.onclick = () => openInspector(icon, true);
+    b.onclick = (e) => {
+      if (e.shiftKey) {
+        copyText(buildSvg(icon, Number($('size').value), Number($('stroke').value), activeColor), 'Copied ' + icon.name + ' SVG');
+        return;
+      }
+      if (e.ctrlKey || e.metaKey) {
+        copyText(icon.name, 'Copied "' + icon.name + '"');
+        return;
+      }
+      openInspector(icon, true);
+    };
     grid.appendChild(b);
   }
   updateInspector();
@@ -239,6 +256,7 @@ $('resetBtn').onclick = () => {
   $('size').value = 24;
   $('stroke').value = 1.75;
   $('absStroke').checked = false;
+  $('showNames').checked = true;
   $('spin').checked = false;
   activeColor = 'currentColor';
   document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active'));
@@ -265,7 +283,7 @@ window.addEventListener('keydown', (e) => {
 });
 
 ['search', 'size', 'stroke'].forEach(id => $(id).addEventListener('input', renderGrid));
-['absStroke', 'spin'].forEach(id => $(id).addEventListener('change', renderGrid));
+['absStroke', 'showNames', 'spin'].forEach(id => $(id).addEventListener('change', renderGrid));
 
 fetch('./icons.json')
   .then(r => r.json())
