@@ -19,6 +19,7 @@ Every feature, visual rule, icon batch, and package output in `zelyro/icons` sta
 | [005](./specs/005-saas-management-catalog.md) | SaaS & Management Icon Catalog | `Accepted` | 32 new SaaS/ERP/HRM/CRM icons across 5 categories + gallery UX upgrades |
 | [006](./specs/006-npm-auto-publish.md) | Automated npm Publishing (OIDC) | `Accepted` | Token-less GitHub Actions publish on `v*` tags, SemVer policy, provenance |
 | [007](./specs/007-tech-media-ai-catalog.md) | Media, Communication, DevTools & AI Catalog | `Accepted` | 24 new icons bringing total to 100 (`v0.3.0`) + `Tech` gallery tab |
+| [008](./specs/008-erp-modules-catalog.md) | ERP Modules Icon Catalog Expansion | `Accepted` | 24 new HRM/Admin/Purchasing/Sales/Accounting/Warehouse icons (124 total, `v0.4.0`) |
 
 ## Decisions To Confirm
 

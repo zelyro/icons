@@ -5,8 +5,8 @@
 **Minimal, consistent, and accessible `24×24` outlined SVG icons.**  
 Blending the precision of **Lucide**, the developer ergonomics of **Ant Design Icons**, and the restraint of **Heroicons**.
 
-[![Version](https://img.shields.io/badge/version-v0.3.0-6063ee?style=flat-square)](./package.json)
-[![Icons](https://img.shields.io/badge/icons-100_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
+[![Version](https://img.shields.io/badge/version-v0.4.0-6063ee?style=flat-square)](./package.json)
+[![Icons](https://img.shields.io/badge/icons-124_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
 [![License](https://img.shields.io/badge/license-MIT-a078ff?style=flat-square)](./LICENSE)
 [![Methodology](https://img.shields.io/badge/methodology-SDD-10b981?style=flat-square)](./SPEC.md)
 
@@ -89,7 +89,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 
 ---
 
-## Icon Catalog (`v0.3.0` — 100 Icons)
+## Icon Catalog (`v0.4.0` — 124 Icons)
 
 | Pack | Category | Count | Icons |
 | :--- | :--- | :---: | :--- |
@@ -98,11 +98,11 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | | `interface` | 10 | `menu`, `settings`, `home`, `user`, `bell`, `eye`, `eye-off`, `lock`, `external-link`, `layers` |
 | | `status` | 5 | `info`, `alert-circle`, `alert-triangle`, `check-circle`, `loader` |
 | | `theme` | 3 | `sun`, `moon`, `monitor` |
-| **SaaS** (`32`) | `analytics` | 6 | `layout-dashboard`, `bar-chart`, `pie-chart`, `trending-up`, `activity`, `gauge` |
-| | `organization` | 7 | `users`, `user-plus`, `user-check`, `shield`, `shield-check`, `key`, `building` |
-| | `commerce` | 7 | `briefcase`, `wallet`, `credit-card`, `receipt`, `shopping-cart`, `tag`, `percent` |
-| | `operations` | 6 | `package`, `warehouse`, `truck`, `calendar`, `clock`, `clipboard-list` |
-| | `documents` | 6 | `file-text`, `file-spreadsheet`, `folder`, `database`, `filter`, `sliders` |
+| **SaaS** (`56`) | `analytics` | 9 | `layout-dashboard`, `bar-chart`, `pie-chart`, `trending-up`, `activity`, `gauge`, `target`, `kanban`, `line-chart` |
+| | `organization` | 13 | `users`, `user-plus`, `user-check`, `shield`, `shield-check`, `key`, `building`, `user-minus`, `user-cog`, `id-card`, `award`, `graduation-cap`, `badge-check` |
+| | `commerce` | 14 | `briefcase`, `wallet`, `credit-card`, `receipt`, `shopping-cart`, `tag`, `percent`, `shopping-bag`, `store`, `handshake`, `banknote`, `calculator`, `landmark`, `coins` |
+| | `operations` | 12 | `package`, `warehouse`, `truck`, `calendar`, `clock`, `clipboard-list`, `package-plus`, `package-check`, `arrow-left-right`, `barcode`, `qr-code`, `repeat` |
+| | `documents` | 8 | `file-text`, `file-spreadsheet`, `folder`, `database`, `filter`, `sliders`, `file-check`, `history` |
 | **Tech & AI** (`24`) | `media` | 6 | `play`, `pause`, `volume-2`, `image`, `video`, `music` |
 | | `communication` | 6 | `mail`, `message-square`, `phone`, `send`, `share-2`, `globe` |
 | | `devtools` | 6 | `code`, `terminal`, `git-branch`, `bug`, `cpu`, `zap` |
@@ -122,6 +122,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | [005](./specs/005-saas-management-catalog.md) | SaaS & Management Icon Catalog | `Accepted` |
 | [006](./specs/006-npm-auto-publish.md) | Automated npm Publishing (OIDC) | `Accepted` |
 | [007](./specs/007-tech-media-ai-catalog.md) | Media, Communication, DevTools & AI Catalog | `Accepted` |
+| [008](./specs/008-erp-modules-catalog.md) | ERP Modules Icon Catalog Expansion | `Accepted` |
 
 ---
 

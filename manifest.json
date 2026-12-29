@@ -1,8 +1,8 @@
 {
   "name": "@zelyro/icons",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
-  "count": 76,
+  "count": 124,
   "icons": [
     {
       "name": "arrow-up",
@@ -1379,6 +1379,393 @@
         "workflow",
         "api",
         "mang-luoi"
+      ]
+    },
+    {
+      "name": "target",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "target",
+        "kpi",
+        "goal",
+        "lead",
+        "crm",
+        "objective",
+        "muc-tieu",
+        "ban-hang"
+      ]
+    },
+    {
+      "name": "kanban",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "kanban",
+        "pipeline",
+        "board",
+        "crm",
+        "deal",
+        "stage",
+        "quy-trinh",
+        "ban-hang"
+      ]
+    },
+    {
+      "name": "line-chart",
+      "size": 24,
+      "theme": "outlined",
+      "category": "analytics",
+      "tags": [
+        "chart",
+        "line",
+        "revenue",
+        "forecast",
+        "analytics",
+        "trend",
+        "bieu-do",
+        "doanh-thu"
+      ]
+    },
+    {
+      "name": "user-minus",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "user",
+        "remove",
+        "offboarding",
+        "resign",
+        "hrm",
+        "delete",
+        "nghi-viec",
+        "nhan-su"
+      ]
+    },
+    {
+      "name": "user-cog",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "admin",
+        "user",
+        "settings",
+        "role",
+        "rbac",
+        "account",
+        "quan-tri",
+        "phan-quyen"
+      ]
+    },
+    {
+      "name": "id-card",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "id",
+        "card",
+        "badge",
+        "employee",
+        "profile",
+        "hrm",
+        "the-nhan-vien",
+        "nhan-su"
+      ]
+    },
+    {
+      "name": "award",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "award",
+        "reward",
+        "kpi",
+        "performance",
+        "medal",
+        "hrm",
+        "khen-thuong",
+        "nhan-su"
+      ]
+    },
+    {
+      "name": "graduation-cap",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "training",
+        "learning",
+        "lms",
+        "education",
+        "onboarding",
+        "hrm",
+        "dao-tao",
+        "nhan-su"
+      ]
+    },
+    {
+      "name": "badge-check",
+      "size": 24,
+      "theme": "outlined",
+      "category": "organization",
+      "tags": [
+        "verified",
+        "approved",
+        "badge",
+        "admin",
+        "trust",
+        "compliance",
+        "xac-minh",
+        "phe-duyet"
+      ]
+    },
+    {
+      "name": "shopping-bag",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "bag",
+        "order",
+        "sales",
+        "purchase",
+        "retail",
+        "pos",
+        "mua-hang",
+        "ban-hang"
+      ]
+    },
+    {
+      "name": "store",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "store",
+        "vendor",
+        "supplier",
+        "shop",
+        "branch",
+        "pos",
+        "nha-cung-cap",
+        "mua-hang",
+        "cua-hang"
+      ]
+    },
+    {
+      "name": "handshake",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "deal",
+        "contract",
+        "partner",
+        "agreement",
+        "crm",
+        "sales",
+        "hop-dong",
+        "doi-tac",
+        "ban-hang"
+      ]
+    },
+    {
+      "name": "banknote",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "cash",
+        "money",
+        "payroll",
+        "salary",
+        "payment",
+        "finance",
+        "tien-mat",
+        "luong",
+        "ke-toan"
+      ]
+    },
+    {
+      "name": "calculator",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "calculator",
+        "accounting",
+        "tax",
+        "payroll",
+        "estimate",
+        "finance",
+        "ke-toan",
+        "tinh-luong"
+      ]
+    },
+    {
+      "name": "landmark",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "bank",
+        "treasury",
+        "tax",
+        "finance",
+        "accounting",
+        "fund",
+        "ngan-hang",
+        "ke-toan",
+        "thue"
+      ]
+    },
+    {
+      "name": "coins",
+      "size": 24,
+      "theme": "outlined",
+      "category": "commerce",
+      "tags": [
+        "coins",
+        "commission",
+        "bonus",
+        "expense",
+        "money",
+        "finance",
+        "hoa-hong",
+        "chi-phi"
+      ]
+    },
+    {
+      "name": "package-plus",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "import",
+        "inbound",
+        "receive",
+        "stock-in",
+        "warehouse",
+        "purchase",
+        "nhap-kho",
+        "mua-hang"
+      ]
+    },
+    {
+      "name": "package-check",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "export",
+        "outbound",
+        "fulfilled",
+        "stock-out",
+        "shipped",
+        "warehouse",
+        "xuat-kho",
+        "ban-hang"
+      ]
+    },
+    {
+      "name": "arrow-left-right",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "transfer",
+        "exchange",
+        "swap",
+        "sync",
+        "warehouse",
+        "dieu-chuyen",
+        "giao-dich"
+      ]
+    },
+    {
+      "name": "barcode",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "barcode",
+        "sku",
+        "scan",
+        "asset",
+        "inventory",
+        "pos",
+        "ma-vach",
+        "kiem-ke"
+      ]
+    },
+    {
+      "name": "qr-code",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "qr",
+        "code",
+        "scan",
+        "asset",
+        "payment",
+        "inventory",
+        "ma-qr",
+        "quet-ma"
+      ]
+    },
+    {
+      "name": "repeat",
+      "size": 24,
+      "theme": "outlined",
+      "category": "operations",
+      "tags": [
+        "repeat",
+        "recurring",
+        "subscription",
+        "cycle",
+        "renewal",
+        "dinh-ky",
+        "gia-han"
+      ]
+    },
+    {
+      "name": "file-check",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "file",
+        "approve",
+        "po",
+        "document",
+        "signed",
+        "contract",
+        "duyet-don",
+        "mua-hang",
+        "phe-duyet"
+      ]
+    },
+    {
+      "name": "history",
+      "size": 24,
+      "theme": "outlined",
+      "category": "documents",
+      "tags": [
+        "history",
+        "audit",
+        "log",
+        "admin",
+        "activity",
+        "timeline",
+        "nhat-ky",
+        "lich-su"
       ]
     }
   ]
