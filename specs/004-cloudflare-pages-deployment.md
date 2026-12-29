@@ -19,7 +19,6 @@
 | `preview/_headers` | Security headers and cache rules for static assets & SVGs |
 | `preview/_redirects` | Clean routing rules (SPA fallback ready) |
 | `preview/index.html` | Deployable gallery entry point |
-| `.github/workflows/deploy-pages.yml` | Optional CI/CD deploy workflow via Wrangler |
 
 ## 3. Two Supported Deploy Modes
 
@@ -29,6 +28,6 @@
    - Framework preset: `None`
    - Build command: *(leave empty)*
    - Build output directory: `preview`
-2. **Manual CLI / GitHub Actions:**
+2. **Direct Upload / CLI:**
    - Local: `npx wrangler pages deploy preview --project-name=zelyro-icons`
-   - CI: Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to GitHub repo secrets.
+   - Or deploy directly via the Cloudflare Pages API / MCP integration.
