@@ -22,12 +22,42 @@ const outDir = path.join(ROOT, 'preview');
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, 'icons.json'), JSON.stringify(items), 'utf8');
 
+const brandMarkInner = `<defs>
+    <linearGradient id="z-bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1F36" />
+      <stop offset="100%" stop-color="#0E0E16" />
+    </linearGradient>
+    <linearGradient id="z-border" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4CD7F6" stop-opacity="0.72" />
+      <stop offset="50%" stop-color="#6063EE" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#A078FF" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="z-diag" x1="22" y1="9.5" x2="10" y2="22.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4CD7F6" />
+      <stop offset="50%" stop-color="#7073FF" />
+      <stop offset="100%" stop-color="#A078FF" />
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="30" height="30" rx="8.5" fill="url(#z-bg)" stroke="url(#z-border)" stroke-width="1.5" />
+  <rect x="8.5" y="8.25" width="15" height="3.25" rx="1.625" fill="#4CD7F6" />
+  <rect x="8.5" y="20.5" width="15" height="3.25" rx="1.625" fill="#A078FF" />
+  <path d="M21.85 9.85 10.15 22.15" stroke="url(#z-diag)" stroke-width="3.25" stroke-linecap="round" />`;
+
+const faviconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">\n  ${brandMarkInner}\n</svg>\n`;
+const logoSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 32 32" fill="none">\n  ${brandMarkInner}\n</svg>\n`;
+fs.writeFileSync(path.join(outDir, 'favicon.svg'), faviconSvg, 'utf8');
+fs.writeFileSync(path.join(outDir, 'logo.svg'), logoSvg, 'utf8');
+
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zelyro Icons — @zelyro/icons v${manifest.version}</title>
+  <meta name="description" content="Minimal, consistent, and accessible 24×24 outlined SVG icons by Zelyro." />
+  <meta name="theme-color" content="#13131b" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -776,16 +806,8 @@ const html = `<!DOCTYPE html>
 <body>
   <header class="topbar">
     <a class="brand" href="#">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#zg)"/>
-        <path d="M7.5 8h9l-9 8h9" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-        <defs>
-          <linearGradient id="zg" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#4CD7F6"/>
-            <stop offset="52%" stop-color="#6063EE"/>
-            <stop offset="100%" stop-color="#A078FF"/>
-          </linearGradient>
-        </defs>
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        ${brandMarkInner}
       </svg>
       <span>zelyro <span class="brand-sep">/</span> icons</span>
       <span class="ver mono">v${manifest.version}</span>
