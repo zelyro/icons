@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects
+# Fallback routes to index.html once client-side routing is enabled
+/*  /index.html  200
