@@ -20,8 +20,11 @@ jobs:
       - name: Setup Node.js LTS
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Ensure latest npm (required for OIDC Trusted Publishing)
+        run: npm install -g npm@latest && npm --version
 
       - name: Verify tag matches package.json and manifest.json version
         shell: bash
