@@ -21,6 +21,7 @@ Every feature, visual rule, icon batch, and package output in `zelyro/icons` sta
 | [007](./specs/007-tech-media-ai-catalog.md) | Media, Communication, DevTools & AI Catalog | `Accepted` | 24 new icons bringing total to 100 (`v0.3.0`) + `Tech` gallery tab |
 | [008](./specs/008-erp-modules-catalog.md) | ERP Modules Icon Catalog Expansion | `Accepted` | 24 new HRM/Admin/Purchasing/Sales/Accounting/Warehouse icons (124 total, `v0.4.0`) |
 | [009](./specs/009-office-productivity-catalog.md) | Office & Productivity Icon Catalog | `Accepted` | 18 new Office/Workspace/Document icons (142 total, `v0.5.0`) + `Office` tab |
+| [010](./specs/010-file-formats-catalog.md) | File Formats & Office Suite Catalog | `Accepted` | 10 new Word/Excel/PPT/PDF/CSV/TXT/ZIP icons (152 total, `v0.6.0`) |
 
 ## Decisions To Confirm
 

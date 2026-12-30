@@ -1,8 +1,8 @@
 {
   "name": "@zelyro/icons",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
-  "count": 142,
+  "count": 152,
   "icons": [
     {
       "name": "arrow-up",
@@ -2048,6 +2048,166 @@
         "office",
         "thu-muc",
         "tao-moi"
+      ]
+    },
+    {
+      "name": "file-doc",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "doc",
+        "docx",
+        "word",
+        "file",
+        "document",
+        "office",
+        "van-ban",
+        "tai-lieu"
+      ]
+    },
+    {
+      "name": "file-xls",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "xls",
+        "xlsx",
+        "excel",
+        "spreadsheet",
+        "sheet",
+        "file",
+        "office",
+        "bang-tinh"
+      ]
+    },
+    {
+      "name": "file-ppt",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "ppt",
+        "pptx",
+        "powerpoint",
+        "slide",
+        "presentation",
+        "file",
+        "office",
+        "trinh-chieu"
+      ]
+    },
+    {
+      "name": "file-pdf",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "pdf",
+        "acrobat",
+        "document",
+        "export",
+        "file",
+        "office",
+        "tai-lieu"
+      ]
+    },
+    {
+      "name": "file-csv",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "csv",
+        "excel",
+        "data",
+        "export",
+        "import",
+        "table",
+        "file",
+        "du-lieu",
+        "bang-tinh"
+      ]
+    },
+    {
+      "name": "file-txt",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "txt",
+        "text",
+        "plain",
+        "note",
+        "log",
+        "file",
+        "office",
+        "van-ban"
+      ]
+    },
+    {
+      "name": "file-zip",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "zip",
+        "rar",
+        "archive",
+        "compress",
+        "bundle",
+        "file",
+        "office",
+        "file-nen"
+      ]
+    },
+    {
+      "name": "file-word",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "word",
+        "doc",
+        "docx",
+        "microsoft",
+        "office",
+        "document",
+        "file",
+        "soan-thao"
+      ]
+    },
+    {
+      "name": "file-excel",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "excel",
+        "xls",
+        "xlsx",
+        "microsoft",
+        "office",
+        "spreadsheet",
+        "file",
+        "bang-tinh"
+      ]
+    },
+    {
+      "name": "file-powerpoint",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "powerpoint",
+        "ppt",
+        "pptx",
+        "microsoft",
+        "office",
+        "slide",
+        "file",
+        "trinh-chieu"
       ]
     }
   ]
