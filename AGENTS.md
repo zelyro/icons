@@ -10,6 +10,39 @@ Operational guide for AI agents working in `zelyro/icons`. Follow these instruct
 - **Stitch Design Project:** `16386029119867329188`
 - **Methodology:** Spec-driven development (SDD) — see [`SPEC.md`](./SPEC.md) and `specs/`
 
+## Clone & Local Setup
+
+1. **Prerequisites:**
+   - **Git** and **Node.js** (CI uses Node 24; Node 20+ works locally).
+   - No runtime/dev dependencies are required (`package.json` only lists optional peer `react >=16.8.0`).
+   - **Python 3** (optional, only for **Graphify** knowledge graph tooling).
+2. **Clone the repository:**
+   ```powershell
+   git clone https://github.com/zelyro/icons.git
+   cd icons
+   ```
+3. **Verify the local setup:**
+   ```powershell
+   npm run validate       # Validate all SVGs and manifest.json (0 errors)
+   npm run build:preview  # Rebuild preview/index.html, app.js, icons.json
+   npm run build          # Optional: build distributable package under dist/
+   ```
+4. **Graphify setup (optional, AST knowledge graph — no API key required):**
+   ```powershell
+   # Install CLI (prefer uv if available, otherwise pip)
+   uv tool install graphifyy    # or: pip install graphifyy
+
+   # Install AI assistant rules/workflows + skill for this workspace
+   graphify antigravity install
+
+   # Install git hooks in icons/ so graph updates automatically on commit/checkout/merge
+   graphify hook install
+
+   # Build the initial knowledge graph (outputs to graphify-out/, gitignored)
+   graphify update .
+   ```
+   > Optional: only set `GEMINI_API_KEY` or `GOOGLE_API_KEY` if you want LLM-based semantic extraction for docs/images/PDFs.
+
 ## Standard Workflow (End-to-End)
 
 1. **Spec first:** Document any new icon batch, visual rule, or UX feature in `specs/` and update `SPEC.md` before changing icons or scripts.
