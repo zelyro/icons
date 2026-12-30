@@ -69,9 +69,15 @@ function renderPackTabs() {
   }
 }
 
+const CAT_LABELS = { all: 'All', ai: 'AI', devtools: 'DevTools' };
+function formatCatLabel(c) {
+  return CAT_LABELS[c] || c.charAt(0).toUpperCase() + c.slice(1);
+}
+
 function renderCats() {
   const pool = activePack === 'all' ? ICONS : ICONS.filter(i => i.pack === activePack);
-  const names = ['all', ...new Set(pool.map(i => i.category))];
+  const sortedCats = [...new Set(pool.map(i => i.category))].sort((a, b) => formatCatLabel(a).localeCompare(formatCatLabel(b)));
+  const names = ['all', ...sortedCats];
   const host = $('cats');
   host.innerHTML = '';
   for (const c of names) {
@@ -79,7 +85,7 @@ function renderCats() {
     b.type = 'button';
     b.className = 'cat-btn' + (activeCat === c ? ' active' : '');
     const count = c === 'all' ? pool.length : pool.filter(i => i.category === c).length;
-    b.innerHTML = '<span>' + c + '</span><span class="cat-count mono">' + count + '</span>';
+    b.innerHTML = '<span>' + formatCatLabel(c) + '</span><span class="cat-count mono">' + count + '</span>';
     b.onclick = () => {
       activeCat = c;
       renderCats();

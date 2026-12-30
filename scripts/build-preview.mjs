@@ -219,10 +219,10 @@ const html = `<!DOCTYPE html>
     .sidebar {
       border-right: 1px solid var(--border);
       background: var(--surface-lowest);
-      padding: 18px 16px 28px;
+      padding: 14px 14px 24px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
       height: 100%;
       overflow-y: auto;
       scrollbar-width: thin;
@@ -232,7 +232,11 @@ const html = `<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+    }
+    .cats-section {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
     }
     .sec-title {
       font-size: 11px;
@@ -251,22 +255,21 @@ const html = `<!DOCTYPE html>
     }
     .reset-btn:hover { color: var(--primary); }
 
-    .cat-list { display: flex; flex-direction: column; gap: 3px; }
+    .cat-list { display: flex; flex-direction: column; gap: 2px; }
     .cat-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 7px 10px;
-      border-radius: 8px;
+      padding: 5.5px 10px;
+      border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-secondary);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      text-transform: capitalize;
-      transition: all 120ms ease-out;
+      transition: all 110ms ease-out;
     }
     .cat-btn:hover { background: var(--surface-low); color: var(--text); }
     .cat-btn.active {
@@ -275,23 +278,23 @@ const html = `<!DOCTYPE html>
       color: var(--primary);
       font-weight: 600;
     }
-    .cat-count { font-size: 11px; opacity: 0.8; }
+    .cat-count { font-size: 11px; opacity: 0.72; }
 
     .customizer {
       background: var(--surface-low);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
     .ctrl-label {
       display: flex;
       justify-content: space-between;
       font-size: 12px;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .ctrl-val { color: var(--secondary); font-size: 11.5px; }
     input[type="range"] {
@@ -299,26 +302,33 @@ const html = `<!DOCTYPE html>
       accent-color: var(--primary-solid);
       cursor: pointer;
     }
-    .swatches { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .swatches { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
     .swatch {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
       border-radius: 999px;
-      border: 2px solid transparent;
+      border: 1.5px solid transparent;
       cursor: pointer;
     }
-    .swatch.active { box-shadow: 0 0 0 2px var(--surface-low), 0 0 0 4px var(--primary); }
-    .swatch-default { background: conic-gradient(var(--text) 0 50%, var(--text-muted) 50% 100%); border: 1px solid var(--border-strong); }
+    .swatch.active { box-shadow: 0 0 0 2px var(--surface-low), 0 0 0 3.5px var(--primary); }
+    .swatch-default { background: conic-gradient(var(--text) 0 50%, var(--text-muted) 50% 100%); border: 1.5px solid var(--border-strong); }
     .color-picker {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--border-strong);
       padding: 0;
       background: none;
       cursor: pointer;
       overflow: hidden;
+      -webkit-appearance: none;
+      appearance: none;
     }
+    .color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+    .color-picker::-webkit-color-swatch { border: none; border-radius: 999px; }
+    .color-picker::-moz-color-swatch { border: none; border-radius: 999px; }
     .toggle-row {
       display: flex;
       align-items: center;
@@ -866,13 +876,6 @@ const html = `<!DOCTYPE html>
 
   <div class="shell">
     <aside class="sidebar" id="sidebar">
-      <div>
-        <div class="sec-head">
-          <span class="sec-title">Categories</span>
-        </div>
-        <div class="cat-list" id="cats"></div>
-      </div>
-
       <div class="customizer">
         <div class="sec-head" style="margin-bottom: 0;">
           <span class="sec-title">Customizer</span>
@@ -915,6 +918,13 @@ const html = `<!DOCTYPE html>
           <span>Spin loader preview</span>
           <input id="spin" type="checkbox" />
         </label>
+      </div>
+
+      <div class="cats-section">
+        <div class="sec-head">
+          <span class="sec-title">Categories</span>
+        </div>
+        <div class="cat-list" id="cats"></div>
       </div>
     </aside>
 
@@ -1064,9 +1074,15 @@ function renderPackTabs() {
   }
 }
 
+const CAT_LABELS = { all: 'All', ai: 'AI', devtools: 'DevTools' };
+function formatCatLabel(c) {
+  return CAT_LABELS[c] || c.charAt(0).toUpperCase() + c.slice(1);
+}
+
 function renderCats() {
   const pool = activePack === 'all' ? ICONS : ICONS.filter(i => i.pack === activePack);
-  const names = ['all', ...new Set(pool.map(i => i.category))];
+  const sortedCats = [...new Set(pool.map(i => i.category))].sort((a, b) => formatCatLabel(a).localeCompare(formatCatLabel(b)));
+  const names = ['all', ...sortedCats];
   const host = $('cats');
   host.innerHTML = '';
   for (const c of names) {
@@ -1074,7 +1090,7 @@ function renderCats() {
     b.type = 'button';
     b.className = 'cat-btn' + (activeCat === c ? ' active' : '');
     const count = c === 'all' ? pool.length : pool.filter(i => i.category === c).length;
-    b.innerHTML = '<span>' + c + '</span><span class="cat-count mono">' + count + '</span>';
+    b.innerHTML = '<span>' + formatCatLabel(c) + '</span><span class="cat-count mono">' + count + '</span>';
     b.onclick = () => {
       activeCat = c;
       renderCats();
