@@ -6,8 +6,8 @@
   <title>Zelyro Icons — @zelyro/icons v0.7.0</title>
   <meta name="description" content="Minimal, consistent, and accessible 24×24 outlined SVG icons by Zelyro." />
   <meta name="theme-color" content="#13131b" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -74,6 +74,7 @@
     }
     .mono { font-family: "DM Mono", monospace; font-variant-numeric: tabular-nums; }
     .num { font-variant-numeric: tabular-nums; }
+    :where(button, a, input):focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
 
     /* Subtle Scrollbars */
     .sidebar::-webkit-scrollbar,
@@ -497,6 +498,20 @@
       color: var(--text);
       transition: background 110ms ease-out, border-color 110ms ease-out;
     }
+    .tile-select {
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .tile-select:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; border-radius: 7px; }
     .grid.compact .tile {
       padding: 14px 4px;
       gap: 0;
@@ -506,6 +521,7 @@
       background: var(--surface);
       border-color: var(--border-strong);
     }
+    .tile:focus-visible { background: var(--surface); border-color: var(--primary); }
     .tile.active {
       background: var(--primary-soft);
       border-color: var(--primary);
@@ -567,6 +583,8 @@
       border-radius: 12px;
       font-size: 13.5px;
     }
+    .empty p { margin-bottom: 14px; }
+    .empty-action { min-height: 36px; }
 
     @keyframes zspin { to { transform: rotate(360deg); } }
     .spin { animation: zspin 1s linear infinite; }
@@ -670,6 +688,7 @@
       color: var(--text-secondary);
     }
     .code-block {
+      display: block;
       background: var(--surface-low);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -679,6 +698,22 @@
       overflow-x: auto;
       white-space: nowrap;
     }
+    .snippet-stack { display: flex; flex-direction: column; gap: 8px; }
+    .snippet-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .snippet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-muted); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+    .snippet-copy, .toolbar-action {
+      min-height: 30px;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      font: 600 10.5px/1 inherit;
+      cursor: pointer;
+      transition: color 120ms ease-out, border-color 120ms ease-out, background 120ms ease-out;
+    }
+    .snippet-copy:hover, .toolbar-action:hover { color: var(--primary); border-color: var(--primary); background: var(--surface-high); }
+    .result-actions { display: flex; align-items: center; gap: 8px; }
     .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn {
       font-family: inherit;
@@ -796,6 +831,7 @@
       .workspace { padding: 12px 14px 40px; }
       .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .tile { padding: 14px 6px 10px; }
+      .tile-copy { opacity: 1; }
       .inspector {
         grid-template-columns: 1fr;
         max-height: 82vh;
@@ -907,7 +943,7 @@
           <span class="search-icon" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.1-4.1"/></svg>
           </span>
-          <input id="search" class="search-input" type="search" autocomplete="off" placeholder="Search icons by name or keyword..." />
+          <input id="search" class="search-input" type="search" autocomplete="off" aria-label="Search icons by name or keyword" placeholder="Search icons by name or keyword..." />
           <button id="searchClear" class="search-clear" type="button" aria-label="Clear search">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
@@ -924,8 +960,11 @@
       </div>
 
       <div class="results-row">
-        <span id="resultsCount" class="num">Showing <strong>159</strong> of 159 icons</span>
-        <span class="desktop-only shortcut-hint"><kbd>Shift</kbd>+Click SVG &nbsp;·&nbsp; <kbd>Ctrl</kbd>+Click Name</span>
+        <span id="resultsCount" class="num" aria-live="polite">Showing <strong>159</strong> of 159 icons</span>
+        <div class="result-actions">
+          <button class="toolbar-action" id="btnCopyLink" type="button">Copy link</button>
+          <span class="desktop-only shortcut-hint">Open an icon to inspect its code</span>
+        </div>
       </div>
 
       <div class="grid" id="grid"></div>
@@ -947,15 +986,26 @@
           </button>
         </div>
 
-        <div class="code-block mono" id="inspCode"></div>
+        <div class="snippet-stack" aria-label="Code snippets">
+          <div class="snippet-group">
+            <div class="snippet-head"><span>Root import</span><button class="snippet-copy" id="btnCopyImport" type="button">Copy</button></div>
+            <code class="code-block mono" id="inspImportRoot"></code>
+          </div>
+          <div class="snippet-group">
+            <div class="snippet-head"><span>Sub-path import</span><button class="snippet-copy" id="btnCopySubpath" type="button">Copy</button></div>
+            <code class="code-block mono" id="inspImportSubpath"></code>
+          </div>
+          <div class="snippet-group">
+            <div class="snippet-head"><span>React JSX</span><button class="snippet-copy" id="btnCopyJsx" type="button">Copy</button></div>
+            <code class="code-block mono" id="inspJsx"></code>
+          </div>
+        </div>
 
         <div class="btn-grid">
           <button class="btn btn-primary" id="btnCopySvg" type="button">Copy SVG</button>
-          <button class="btn" id="btnCopyJsx" type="button">Copy JSX</button>
-          <button class="btn" id="btnCopyImport" type="button">Copy Import</button>
-          <button class="btn btn-full" id="btnDownload" type="button">Download .svg</button>
+          <button class="btn" id="btnDownload" type="button">Download .svg</button>
         </div>
-      </div>
+        </div>
 
       <div class="insp-footer">
         <span>Built by <a href="https://github.com/zelyro" target="_blank" rel="noreferrer"><strong>Zelyro</strong></a> · MIT</span>
@@ -967,6 +1017,6 @@
   <div class="backdrop" id="backdrop"></div>
   <div class="toast" id="toast">Copied!</div>
 
-  <script src="./app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
