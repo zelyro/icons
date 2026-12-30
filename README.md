@@ -5,8 +5,9 @@
 **Minimal, consistent, and accessible `24×24` outlined SVG icons.**  
 Blending the precision of **Lucide**, the developer ergonomics of **Ant Design Icons**, and the restraint of **Heroicons**.
 
-[![Version](https://img.shields.io/badge/version-v0.5.0-6063ee?style=flat-square)](./package.json)
-[![Icons](https://img.shields.io/badge/icons-142_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
+[![Version](https://img.shields.io/badge/version-v0.6.0-6063ee?style=flat-square)](./package.json)
+[![Icons](https://img.shields.io/badge/icons-152_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
+[![npm](https://img.shields.io/npm/v/@zelyro/icons?color=cb3837&style=flat-square)](https://www.npmjs.com/package/@zelyro/icons)
 [![License](https://img.shields.io/badge/license-MIT-a078ff?style=flat-square)](./LICENSE)
 [![Methodology](https://img.shields.io/badge/methodology-SDD-10b981?style=flat-square)](./SPEC.md)
 
@@ -32,8 +33,6 @@ Blending the precision of **Lucide**, the developer ergonomics of **Ant Design I
 ```bash
 npm install @zelyro/icons
 ```
-
-> **Note:** First npm release is staged while the icon catalog and docs are being finalized.
 
 ---
 
@@ -89,7 +88,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 
 ---
 
-## Icon Catalog (`v0.5.0` — 142 Icons)
+## Icon Catalog (`v0.6.0` — 152 Icons)
 
 | Pack | Category | Count | Icons |
 | :--- | :--- | :---: | :--- |
@@ -107,7 +106,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | | `communication` | 6 | `mail`, `message-square`, `phone`, `send`, `share-2`, `globe` |
 | | `devtools` | 6 | `code`, `terminal`, `git-branch`, `bug`, `cpu`, `zap` |
 | | `ai` | 6 | `bot`, `brain`, `wand-2`, `message-circle-code`, `scan`, `network` |
-| **Office** (`18`) | `office` | 18 | `printer`, `paperclip`, `pin`, `bookmark`, `notebook`, `book-open`, `presentation`, `table`, `file-archive`, `file-signature`, `stamp`, `scissors`, `link`, `align-left`, `list-todo`, `inbox`, `archive`, `folder-plus` |
+| **Office** (`28`) | `office` | 28 | `printer`, `paperclip`, `pin`, `bookmark`, `notebook`, `book-open`, `presentation`, `table`, `file-archive`, `file-signature`, `stamp`, `scissors`, `link`, `align-left`, `list-todo`, `inbox`, `archive`, `folder-plus`, `file-doc`, `file-xls`, `file-ppt`, `file-pdf`, `file-csv`, `file-txt`, `file-zip`, `file-word`, `file-excel`, `file-powerpoint` |
 | **Mystic** (`8`) | `mystic` | 8 | `yin-yang`, `moon-star`, `sparkles`, `flame`, `lotus`, `sword`, `compass`, `scroll` |
 
 ---
@@ -125,6 +124,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | [007](./specs/007-tech-media-ai-catalog.md) | Media, Communication, DevTools & AI Catalog | `Accepted` |
 | [008](./specs/008-erp-modules-catalog.md) | ERP Modules Icon Catalog Expansion | `Accepted` |
 | [009](./specs/009-office-productivity-catalog.md) | Office & Productivity Icon Catalog | `Accepted` |
+| [010](./specs/010-file-formats-catalog.md) | File Formats & Office Suite Catalog | `Accepted` |
 
 ---
 
@@ -140,12 +140,12 @@ npm run build:preview  # Rebuild preview/ interactive gallery
 
 ## Roadmap
 
-- [x] Core UI (`36`), SaaS (`32`), and Mystic (`8`) `24×24` outlined packs
+- [x] Core UI (`36`), SaaS (`56`), Tech & AI (`24`), Office (`28`), and Mystic (`8`) `24×24` outlined packs
 - [x] Figma Master File sync & Stitch-designed responsive gallery on Cloudflare Pages
 - [x] Zero-dependency ESM/CJS/TypeScript package build & OIDC publish workflow
+- [x] Public npm releases (`@zelyro/icons`) via GitHub Actions Trusted Publishing (OIDC)
 - [ ] Additional styles: `24 · Twotone`, `24 · Filled`
 - [ ] Optical sizes: `20 · Mini`, `16 · Micro`
-- [ ] First public npm release (`@zelyro/icons`) + Trusted Publishing binding
 
 ---
 
