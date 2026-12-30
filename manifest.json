@@ -1,8 +1,8 @@
 {
   "name": "@zelyro/icons",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
-  "count": 124,
+  "count": 142,
   "icons": [
     {
       "name": "arrow-up",
@@ -1766,6 +1766,288 @@
         "timeline",
         "nhat-ky",
         "lich-su"
+      ]
+    },
+    {
+      "name": "printer",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "print",
+        "printer",
+        "office",
+        "paper",
+        "document",
+        "may-in",
+        "in-an",
+        "van-phong"
+      ]
+    },
+    {
+      "name": "paperclip",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "attach",
+        "attachment",
+        "clip",
+        "file",
+        "office",
+        "dinh-kem",
+        "kep-giay",
+        "van-phong"
+      ]
+    },
+    {
+      "name": "pin",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "pin",
+        "tack",
+        "sticky",
+        "office",
+        "attach",
+        "ghim",
+        "van-phong"
+      ]
+    },
+    {
+      "name": "bookmark",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "bookmark",
+        "save",
+        "mark",
+        "favorite",
+        "office",
+        "danh-dau",
+        "dau-trang"
+      ]
+    },
+    {
+      "name": "notebook",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "notebook",
+        "notes",
+        "memo",
+        "diary",
+        "office",
+        "so-tay",
+        "ghi-chep",
+        "van-phong"
+      ]
+    },
+    {
+      "name": "book-open",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "book",
+        "docs",
+        "manual",
+        "wiki",
+        "guide",
+        "office",
+        "tai-lieu",
+        "sach",
+        "huong-dan"
+      ]
+    },
+    {
+      "name": "presentation",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "slide",
+        "deck",
+        "powerpoint",
+        "present",
+        "meeting",
+        "office",
+        "trinh-chieu",
+        "thuyet-trinh"
+      ]
+    },
+    {
+      "name": "table",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "table",
+        "sheet",
+        "grid",
+        "excel",
+        "rows",
+        "office",
+        "bang",
+        "bang-bieu"
+      ]
+    },
+    {
+      "name": "file-archive",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "zip",
+        "rar",
+        "compress",
+        "archive",
+        "file",
+        "office",
+        "file-nen",
+        "nen"
+      ]
+    },
+    {
+      "name": "file-signature",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "sign",
+        "signature",
+        "contract",
+        "esign",
+        "legal",
+        "office",
+        "ky-so",
+        "chu-ky",
+        "hop-dong"
+      ]
+    },
+    {
+      "name": "stamp",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "stamp",
+        "seal",
+        "approve",
+        "official",
+        "office",
+        "dong-dau",
+        "cong-van",
+        "phe-duyet"
+      ]
+    },
+    {
+      "name": "scissors",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "cut",
+        "scissors",
+        "trim",
+        "edit",
+        "office",
+        "cat",
+        "chinh-sua"
+      ]
+    },
+    {
+      "name": "link",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "link",
+        "url",
+        "chain",
+        "hyperlink",
+        "office",
+        "lien-ket",
+        "duong-dan"
+      ]
+    },
+    {
+      "name": "align-left",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "align",
+        "text",
+        "editor",
+        "word",
+        "paragraph",
+        "office",
+        "can-le",
+        "soan-thao"
+      ]
+    },
+    {
+      "name": "list-todo",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "todo",
+        "task",
+        "checklist",
+        "done",
+        "office",
+        "cong-viec",
+        "danh-sach"
+      ]
+    },
+    {
+      "name": "inbox",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "inbox",
+        "tray",
+        "mail",
+        "incoming",
+        "office",
+        "hop-thu",
+        "van-thu"
+      ]
+    },
+    {
+      "name": "archive",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "archive",
+        "box",
+        "storage",
+        "record",
+        "office",
+        "luu-tru",
+        "ho-so"
+      ]
+    },
+    {
+      "name": "folder-plus",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "folder",
+        "new",
+        "create",
+        "directory",
+        "office",
+        "thu-muc",
+        "tao-moi"
       ]
     }
   ]

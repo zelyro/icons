@@ -5,8 +5,8 @@
 **Minimal, consistent, and accessible `24×24` outlined SVG icons.**  
 Blending the precision of **Lucide**, the developer ergonomics of **Ant Design Icons**, and the restraint of **Heroicons**.
 
-[![Version](https://img.shields.io/badge/version-v0.4.0-6063ee?style=flat-square)](./package.json)
-[![Icons](https://img.shields.io/badge/icons-124_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
+[![Version](https://img.shields.io/badge/version-v0.5.0-6063ee?style=flat-square)](./package.json)
+[![Icons](https://img.shields.io/badge/icons-142_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
 [![License](https://img.shields.io/badge/license-MIT-a078ff?style=flat-square)](./LICENSE)
 [![Methodology](https://img.shields.io/badge/methodology-SDD-10b981?style=flat-square)](./SPEC.md)
 
@@ -89,7 +89,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 
 ---
 
-## Icon Catalog (`v0.4.0` — 124 Icons)
+## Icon Catalog (`v0.5.0` — 142 Icons)
 
 | Pack | Category | Count | Icons |
 | :--- | :--- | :---: | :--- |
@@ -107,6 +107,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | | `communication` | 6 | `mail`, `message-square`, `phone`, `send`, `share-2`, `globe` |
 | | `devtools` | 6 | `code`, `terminal`, `git-branch`, `bug`, `cpu`, `zap` |
 | | `ai` | 6 | `bot`, `brain`, `wand-2`, `message-circle-code`, `scan`, `network` |
+| **Office** (`18`) | `office` | 18 | `printer`, `paperclip`, `pin`, `bookmark`, `notebook`, `book-open`, `presentation`, `table`, `file-archive`, `file-signature`, `stamp`, `scissors`, `link`, `align-left`, `list-todo`, `inbox`, `archive`, `folder-plus` |
 | **Mystic** (`8`) | `mystic` | 8 | `yin-yang`, `moon-star`, `sparkles`, `flame`, `lotus`, `sword`, `compass`, `scroll` |
 
 ---
@@ -123,6 +124,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | [006](./specs/006-npm-auto-publish.md) | Automated npm Publishing (OIDC) | `Accepted` |
 | [007](./specs/007-tech-media-ai-catalog.md) | Media, Communication, DevTools & AI Catalog | `Accepted` |
 | [008](./specs/008-erp-modules-catalog.md) | ERP Modules Icon Catalog Expansion | `Accepted` |
+| [009](./specs/009-office-productivity-catalog.md) | Office & Productivity Icon Catalog | `Accepted` |
 
 ---
 

@@ -14,7 +14,7 @@ const items = manifest.icons.map((meta) => {
     .join('');
   const SAAS_CATS = new Set(['analytics', 'organization', 'commerce', 'operations', 'documents']);
   const TECH_CATS = new Set(['media', 'communication', 'devtools', 'ai']);
-  const pack = meta.category === 'mystic' ? 'mystic' : SAAS_CATS.has(meta.category) ? 'saas' : TECH_CATS.has(meta.category) ? 'tech' : 'core';
+  const pack = meta.category === 'mystic' ? 'mystic' : meta.category === 'office' ? 'office' : SAAS_CATS.has(meta.category) ? 'saas' : TECH_CATS.has(meta.category) ? 'tech' : 'core';
   return { ...meta, pack, pascal, inner };
 });
 
@@ -577,6 +577,7 @@ const html = `<!DOCTYPE html>
     }
     .tile-pack-dot.saas { background: var(--secondary); }
     .tile-pack-dot.tech { background: #34d399; }
+    .tile-pack-dot.office { background: #fbbf24; }
     .tile-copy {
       position: absolute;
       top: 6px;
@@ -1035,12 +1036,14 @@ function renderPackTabs() {
   const coreCount = ICONS.filter(i => i.pack === 'core').length;
   const saasCount = ICONS.filter(i => i.pack === 'saas').length;
   const techCount = ICONS.filter(i => i.pack === 'tech').length;
+  const officeCount = ICONS.filter(i => i.pack === 'office').length;
   const mysticCount = ICONS.filter(i => i.pack === 'mystic').length;
   const defs = [
     { id: 'all', label: 'All', count: ICONS.length },
     { id: 'core', label: 'Core UI', count: coreCount },
     { id: 'saas', label: 'SaaS', count: saasCount },
     { id: 'tech', label: 'Tech & AI', count: techCount },
+    { id: 'office', label: 'Office', count: officeCount },
     { id: 'mystic', label: 'Mystic', count: mysticCount }
   ];
   const host = $('packTabs');
@@ -1154,7 +1157,9 @@ function renderGrid() {
         ? '<span class="tile-pack-dot saas" title="SaaS pack"></span>'
         : icon.pack === 'tech'
           ? '<span class="tile-pack-dot tech" title="Tech & AI pack"></span>'
-          : '';
+          : icon.pack === 'office'
+            ? '<span class="tile-pack-dot office" title="Office pack"></span>'
+            : '';
     b.innerHTML =
       dot +
       '<span class="tile-copy" role="button" tabindex="0" title="Copy SVG" aria-label="Copy ' + icon.name + ' SVG">' + COPY_MINI_SVG + '</span>' +

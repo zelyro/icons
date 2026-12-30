@@ -20,6 +20,7 @@ Every feature, visual rule, icon batch, and package output in `zelyro/icons` sta
 | [006](./specs/006-npm-auto-publish.md) | Automated npm Publishing (OIDC) | `Accepted` | Token-less GitHub Actions publish on `v*` tags, SemVer policy, provenance |
 | [007](./specs/007-tech-media-ai-catalog.md) | Media, Communication, DevTools & AI Catalog | `Accepted` | 24 new icons bringing total to 100 (`v0.3.0`) + `Tech` gallery tab |
 | [008](./specs/008-erp-modules-catalog.md) | ERP Modules Icon Catalog Expansion | `Accepted` | 24 new HRM/Admin/Purchasing/Sales/Accounting/Warehouse icons (124 total, `v0.4.0`) |
+| [009](./specs/009-office-productivity-catalog.md) | Office & Productivity Icon Catalog | `Accepted` | 18 new Office/Workspace/Document icons (142 total, `v0.5.0`) + `Office` tab |
 
 ## Decisions To Confirm
 

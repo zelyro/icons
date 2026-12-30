@@ -54,7 +54,7 @@ const iconEntries = manifest.icons.map((meta) => {
   const inner = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '').trim();
   const nodes = parseSvgNodes(inner);
   const pascal = toPascal(meta.name);
-  const pack = meta.category === 'mystic' ? 'mystic' : SAAS_CATS.has(meta.category) ? 'saas' : TECH_CATS.has(meta.category) ? 'tech' : 'core';
+  const pack = meta.category === 'mystic' ? 'mystic' : meta.category === 'office' ? 'office' : SAAS_CATS.has(meta.category) ? 'saas' : TECH_CATS.has(meta.category) ? 'tech' : 'core';
 
   // Copy raw SVG to dist/svg/24/outlined/<name>.svg
   fs.writeFileSync(path.join(DIST, 'svg', '24', 'outlined', `${meta.name}.svg`), svg + '\n', 'utf8');
