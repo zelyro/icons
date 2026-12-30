@@ -141,7 +141,7 @@ npm run build:preview  # Rebuild preview/ interactive gallery
 
 ## Roadmap
 
-- [x] Core UI (`36`), SaaS (`56`), Tech & AI (`24`), Office (`28`), and Mystic (`8`) `24×24` outlined packs
+- [x] Core UI (`36`), SaaS (`56`), Tech & AI (`24`), Office (`35`), and Mystic (`8`) `24×24` outlined packs
 - [x] Figma Master File sync & Stitch-designed responsive gallery on Cloudflare Pages
 - [x] Zero-dependency ESM/CJS/TypeScript package build & OIDC publish workflow
 - [x] Public npm releases (`@zelyro/icons`) via GitHub Actions Trusted Publishing (OIDC)

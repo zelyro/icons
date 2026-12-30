@@ -132,14 +132,7 @@ export function createIcon(displayName, nodes) {
         ? [style && style.transform, \`rotate(\${rotate}deg)\`].filter(Boolean).join(' ')
         : style && style.transform;
 
-    const mergedStyle =
-      transform || spin
-        ? {
-            ...style,
-            ...(transform ? { transform } : {}),
-            ...(spin && !mergedClass.includes('zelyro-icon-spin') ? {} : {}),
-          }
-        : style;
+    const mergedStyle = transform ? { ...style, transform } : style;
 
     const a11yProps = ariaLabel
       ? { role: 'img', 'aria-label': ariaLabel }

@@ -1127,6 +1127,10 @@ function syncUrl(forceIconPath = false) {
   history.replaceState(null, '', path + (query ? '?' + query : ''));
 }
 
+function safeDecode(value) {
+  try { return decodeURIComponent(value); } catch { return ''; }
+}
+
 function restoreUrlState() {
   const params = new URLSearchParams(window.location.search);
   const pack = params.get('pack');
@@ -1136,7 +1140,7 @@ function restoreUrlState() {
   if (query) $('search').value = query;
   const routePrefix = '/icon/';
   const routeIndex = window.location.pathname.indexOf(routePrefix);
-  const routeIcon = routeIndex >= 0 ? decodeURIComponent(window.location.pathname.slice(routeIndex + routePrefix.length).split('/')[0]) : '';
+  const routeIcon = routeIndex >= 0 ? safeDecode(window.location.pathname.slice(routeIndex + routePrefix.length).split('/')[0]) : '';
   const candidate = params.get('icon') || routeIcon;
   explicitIconRoute = Boolean(candidate || routeIcon);
   selectedIcon = ICONS.find(i => i.name === candidate) || ICONS.find(i => i.name === 'yin-yang') || ICONS[0];
@@ -1182,8 +1186,9 @@ function renderCats() {
 function getSnippets(icon) {
   const root = "import { " + icon.pascal + " } from '@zelyro/icons';";
   const subpath = "import { " + icon.pascal + " } from '@zelyro/icons/24/outlined';";
+  const colorProp = activeColor !== 'currentColor' ? ' color="' + activeColor + '"' : '';
   const abs = $('absStroke').checked ? ' absoluteStrokeWidth' : '';
-  const jsx = '<' + icon.pascal + ' size={' + $('size').value + '} strokeWidth={' + $('stroke').value + '}' + abs + ' />';
+  const jsx = '<' + icon.pascal + ' size={' + $('size').value + '}' + colorProp + ' strokeWidth={' + $('stroke').value + '}' + abs + ' />';
   return { root, subpath, jsx };
 }
 
@@ -1192,7 +1197,7 @@ function updateInspector() {
   const s = Number($('size').value), sw = Number($('stroke').value);
   const isSpin = $('spin').checked && selectedIcon.name === 'loader';
   $('inspTitle').textContent = selectedIcon.name;
-  $('inspBadges').innerHTML = '<span class="tag tag-cat">' + selectedIcon.category + '</span>' + selectedIcon.tags.slice(0, 5).map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('');
+  $('inspBadges').innerHTML = '<span class="tag tag-cat">' + escapeHtml(selectedIcon.category) + '</span>' + selectedIcon.tags.slice(0, 5).map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('');
   $('inspStage').innerHTML = buildSvg(selectedIcon, 84, sw, activeColor, isSpin ? 'spin' : '') + '<span class="stage-spec mono">24×24 · ' + getEffectiveStroke(s, sw) + 'px</span>';
   $('inspSizes').innerHTML = [16, 20, 24, 32].map(px => '<div class="size-chip">' + buildSvg(selectedIcon, px, sw, activeColor, isSpin ? 'spin' : '') + '<span class="mono">' + px + '</span></div>').join('');
   const snippets = getSnippets(selectedIcon);
@@ -1202,9 +1207,13 @@ function updateInspector() {
 }
 
 function openInspector(icon, openOverlay) {
-  selectedIcon = icon; updateInspector(); syncUrl(true);
+  selectedIcon = icon;
+  updateInspector();
+  syncUrl(true);
+  document.querySelectorAll('#grid .tile').forEach(el => {
+    el.classList.toggle('active', el.dataset.icon === icon.name);
+  });
   if (openOverlay && window.innerWidth <= 1120) { $('inspector').classList.add('open'); $('backdrop').classList.add('open'); }
-  renderGrid();
 }
 
 function closeInspector() { $('inspector').classList.remove('open'); $('backdrop').classList.remove('open'); }
@@ -1225,6 +1234,7 @@ function renderGrid() {
   }
   for (const icon of list) {
     const card = document.createElement('div'); card.className = 'tile' + (selectedIcon && selectedIcon.name === icon.name ? ' active' : '');
+    card.dataset.icon = icon.name;
     const packClass = icon.pack === 'saas' ? ' saas' : icon.pack === 'tech' ? ' tech' : icon.pack === 'office' ? ' office' : '';
     card.innerHTML = (icon.pack !== 'core' ? '<span class="tile-pack-dot' + packClass + '" title="' + escapeHtml(icon.pack) + ' pack"></span>' : '') +
       '<button class="tile-copy" type="button" title="Copy ' + escapeHtml(icon.name) + ' SVG" aria-label="Copy ' + escapeHtml(icon.name) + ' SVG">' + COPY_MINI_SVG + '</button>' +
@@ -1249,14 +1259,14 @@ $('searchClear').onclick = () => { $('search').value = ''; $('search').focus(); 
 $('btnMobileCustomize').onclick = () => $('sidebar').classList.toggle('open');
 
 document.querySelectorAll('.style-tab').forEach(btn => btn.onclick = () => { if (btn.dataset.style !== '24-outlined') showToast(btn.dataset.style.replace('-', ' · ') + ' is planned for the next release'); });
-document.querySelectorAll('.swatch').forEach(btn => btn.onclick = () => { document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); btn.classList.add('active'); activeColor = btn.dataset.color; renderGrid(); });
+document.querySelectorAll('.swatch').forEach(btn => btn.onclick = () => { document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); btn.classList.add('active'); activeColor = btn.dataset.color; if (activeColor.startsWith('#')) $('colorPicker').value = activeColor; renderGrid(); });
 $('colorPicker').oninput = () => { document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); activeColor = $('colorPicker').value; renderGrid(); };
-$('resetBtn').onclick = () => { $('size').value = 24; $('stroke').value = 1.75; $('absStroke').checked = false; $('showNames').checked = true; $('spin').checked = false; activeColor = 'currentColor'; activePack = 'all'; activeCat = 'all'; $('search').value = ''; document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); document.querySelector('.swatch-default').classList.add('active'); renderPackTabs(); renderCats(); renderGrid(); };
+$('resetBtn').onclick = () => { $('size').value = 24; $('stroke').value = 1.75; $('absStroke').checked = false; $('showNames').checked = true; $('spin').checked = false; activeColor = 'currentColor'; $('colorPicker').value = '#8083FF'; activePack = 'all'; activeCat = 'all'; explicitIconRoute = false; $('search').value = ''; document.querySelectorAll('.swatch').forEach(x => x.classList.remove('active')); document.querySelector('.swatch-default').classList.add('active'); renderPackTabs(); renderCats(); renderGrid(); };
 $('themeToggle').onclick = () => { const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', next); updateThemeIcon(); };
 
-window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('search').focus(); } else if (e.key === '/' && document.activeElement !== $('search')) { e.preventDefault(); $('search').focus(); } else if (e.key === 'Escape') closeInspector(); });
-['search', 'size', 'stroke'].forEach(id => $(id).addEventListener('input', () => { renderGrid(); updateInspector(); }));
-['absStroke', 'showNames', 'spin'].forEach(id => $(id).addEventListener('change', () => { renderGrid(); updateInspector(); }));
+window.addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('search').focus(); } else if (e.key === '/' && document.activeElement !== $('search')) { e.preventDefault(); $('search').focus(); } else if (e.key === 'Escape') { closeInspector(); $('sidebar').classList.remove('open'); } });
+['search', 'size', 'stroke'].forEach(id => $(id).addEventListener('input', () => renderGrid()));
+['absStroke', 'showNames', 'spin'].forEach(id => $(id).addEventListener('change', () => renderGrid()));
 
 fetch('/icons.json').then(r => r.json()).then(data => { ICONS = data; restoreUrlState(); updateThemeIcon(); renderPackTabs(); renderCats(); renderGrid(); }).catch(() => { $('grid').innerHTML = '<div class="empty"><p>Could not load the icon catalog.</p><button class="btn empty-action" type="button" onclick="location.reload()">Retry</button></div>'; });
 `;

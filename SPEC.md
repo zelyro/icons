@@ -1,6 +1,6 @@
 # Zelyro Icons — Specifications
 
-**Status:** Accepted (v0.1.0 implemented)
+**Status:** Accepted (v0.7.0 implemented — 159 icons)
 **Repository:** `zelyro/icons`
 **Live Gallery:** https://zelyro-icons.pages.dev
 **Figma Master File:** https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx
@@ -24,9 +24,9 @@ Every feature, visual rule, icon batch, and package output in `zelyro/icons` sta
 | [010](./specs/010-file-formats-catalog.md) | File Formats & Office Suite Catalog | `Accepted` | 10 new Word/Excel/PPT/PDF/CSV/TXT/ZIP icons (152 total, `v0.6.0`) |
 | [011](./specs/011-dev-file-formats-catalog.md) | Technical & Media File Formats Catalog | `Accepted` | 7 new JSON/XML/SQL/MD/SVG/PNG/JPG icons (159 total, `v0.7.0`) |
 
-## Decisions To Confirm
+## Accepted Decisions
 
-1. **Primary style for v0.1.0:** `outline` only, or `outline` + `duotone`?
-2. **Default stroke width:** `1.5`, `1.75` *(recommended)*, or `2`?
-3. **First framework target:** `SVG + React (TypeScript)` *(recommended)*, or add `Vue` in v0.1.0?
-4. **Design workflow:** Generate source SVGs directly from spec *(fast)*, sync with **Figma** as master canvas, or both?
+1. **Primary style:** `outline` (`24×24` outlined SVGs); `twotone` and `filled` are planned future styles.
+2. **Default stroke width:** `1.75` (`stroke-linecap="round"`, `stroke-linejoin="round"`, `currentColor`).
+3. **Package targets:** Raw SVGs + zero-dependency React components (ESM, CJS, TypeScript `.d.ts`).
+4. **Design workflow:** Spec-first SVG generation synced with the Figma Master File and Cloudflare Pages gallery.
