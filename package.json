@@ -1,6 +1,6 @@
 {
   "name": "@zelyro/icons",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Minimal, consistent, and accessible SVG icons inspired by Lucide, Ant Design Icons, and Heroicons.",
   "license": "MIT",
   "type": "module",

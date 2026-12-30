@@ -1,8 +1,8 @@
 {
   "name": "@zelyro/icons",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "figmaUrl": "https://www.figma.com/design/dUM1jhwDuAZalMMf1i0skx",
-  "count": 152,
+  "count": 159,
   "icons": [
     {
       "name": "arrow-up",
@@ -2208,6 +2208,111 @@
         "slide",
         "file",
         "trinh-chieu"
+      ]
+    },
+    {
+      "name": "file-json",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "json",
+        "data",
+        "api",
+        "config",
+        "code",
+        "file",
+        "du-lieu"
+      ]
+    },
+    {
+      "name": "file-xml",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "xml",
+        "markup",
+        "html",
+        "data",
+        "config",
+        "file",
+        "du-lieu"
+      ]
+    },
+    {
+      "name": "file-sql",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "sql",
+        "database",
+        "query",
+        "db",
+        "data",
+        "file",
+        "co-so-du-lieu"
+      ]
+    },
+    {
+      "name": "file-md",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "md",
+        "markdown",
+        "readme",
+        "docs",
+        "text",
+        "file",
+        "tai-lieu"
+      ]
+    },
+    {
+      "name": "file-svg",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "svg",
+        "vector",
+        "icon",
+        "image",
+        "graphic",
+        "file",
+        "hinh-anh"
+      ]
+    },
+    {
+      "name": "file-png",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "png",
+        "image",
+        "photo",
+        "picture",
+        "transparent",
+        "file",
+        "hinh-anh"
+      ]
+    },
+    {
+      "name": "file-jpg",
+      "size": 24,
+      "theme": "outlined",
+      "category": "office",
+      "tags": [
+        "jpg",
+        "jpeg",
+        "image",
+        "photo",
+        "picture",
+        "file",
+        "hinh-anh"
       ]
     }
   ]

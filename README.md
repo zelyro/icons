@@ -5,8 +5,8 @@
 **Minimal, consistent, and accessible `24×24` outlined SVG icons.**  
 Blending the precision of **Lucide**, the developer ergonomics of **Ant Design Icons**, and the restraint of **Heroicons**.
 
-[![Version](https://img.shields.io/badge/version-v0.6.0-6063ee?style=flat-square)](./package.json)
-[![Icons](https://img.shields.io/badge/icons-152_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
+[![Version](https://img.shields.io/badge/version-v0.7.0-6063ee?style=flat-square)](./package.json)
+[![Icons](https://img.shields.io/badge/icons-159_outlined-4cd7f6?style=flat-square)](https://zelyro-icons.pages.dev)
 [![npm](https://img.shields.io/npm/v/@zelyro/icons?color=cb3837&style=flat-square)](https://www.npmjs.com/package/@zelyro/icons)
 [![License](https://img.shields.io/badge/license-MIT-a078ff?style=flat-square)](./LICENSE)
 [![Methodology](https://img.shields.io/badge/methodology-SDD-10b981?style=flat-square)](./SPEC.md)
@@ -88,7 +88,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 
 ---
 
-## Icon Catalog (`v0.6.0` — 152 Icons)
+## Icon Catalog (`v0.7.0` — 159 Icons)
 
 | Pack | Category | Count | Icons |
 | :--- | :--- | :---: | :--- |
@@ -106,7 +106,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | | `communication` | 6 | `mail`, `message-square`, `phone`, `send`, `share-2`, `globe` |
 | | `devtools` | 6 | `code`, `terminal`, `git-branch`, `bug`, `cpu`, `zap` |
 | | `ai` | 6 | `bot`, `brain`, `wand-2`, `message-circle-code`, `scan`, `network` |
-| **Office** (`28`) | `office` | 28 | `printer`, `paperclip`, `pin`, `bookmark`, `notebook`, `book-open`, `presentation`, `table`, `file-archive`, `file-signature`, `stamp`, `scissors`, `link`, `align-left`, `list-todo`, `inbox`, `archive`, `folder-plus`, `file-doc`, `file-xls`, `file-ppt`, `file-pdf`, `file-csv`, `file-txt`, `file-zip`, `file-word`, `file-excel`, `file-powerpoint` |
+| **Office** (`35`) | `office` | 35 | `printer`, `paperclip`, `pin`, `bookmark`, `notebook`, `book-open`, `presentation`, `table`, `file-archive`, `file-signature`, `stamp`, `scissors`, `link`, `align-left`, `list-todo`, `inbox`, `archive`, `folder-plus`, `file-doc`, `file-xls`, `file-ppt`, `file-pdf`, `file-csv`, `file-txt`, `file-zip`, `file-word`, `file-excel`, `file-powerpoint`, `file-json`, `file-xml`, `file-sql`, `file-md`, `file-svg`, `file-png`, `file-jpg` |
 | **Mystic** (`8`) | `mystic` | 8 | `yin-yang`, `moon-star`, `sparkles`, `flame`, `lotus`, `sword`, `compass`, `scroll` |
 
 ---
@@ -125,6 +125,7 @@ Extends standard `React.SVGProps<SVGSVGElement>`:
 | [008](./specs/008-erp-modules-catalog.md) | ERP Modules Icon Catalog Expansion | `Accepted` |
 | [009](./specs/009-office-productivity-catalog.md) | Office & Productivity Icon Catalog | `Accepted` |
 | [010](./specs/010-file-formats-catalog.md) | File Formats & Office Suite Catalog | `Accepted` |
+| [011](./specs/011-dev-file-formats-catalog.md) | Technical & Media File Formats Catalog | `Accepted` |
 
 ---
 
